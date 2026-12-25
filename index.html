@@ -9,7 +9,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://kits.onlybugs05.xyz/" />
   <meta property="og:title" content="Source-available Rust, Python &amp; Solana Mobile kits" />
-  <meta property="og:description" content="Tested starter plumbing with honest adversarial backtest reports. $39–$59 individual or $99 All-Access bundle. Card (Dodo), USDC (Base/Arb/ETH/Solana), or instant UPI." />
+  <meta property="og:description" content="Tested starter plumbing with honest adversarial backtest reports. $29–$59 individual or $99 All-Access bundle (5 kits, save $87). Card (Dodo), USDC (Base/Arb/ETH/Solana), or instant UPI." />
   <meta property="og:image" content="https://kits.onlybugs05.xyz/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -28,7 +28,8 @@
       { "@type": "Offer", "price": "59.00", "priceCurrency": "USD", "itemOffered": { "@type": "SoftwareApplication", "name": "Hypernova Rust Execution Kit", "applicationCategory": "DeveloperApplication" } },
       { "@type": "Offer", "price": "39.00", "priceCurrency": "USD", "itemOffered": { "@type": "SoftwareApplication", "name": "Lighter Zero-Fee Bot Kit", "applicationCategory": "DeveloperApplication" } },
       { "@type": "Offer", "price": "59.00", "priceCurrency": "USD", "itemOffered": { "@type": "SoftwareApplication", "name": "SolSight RWA Mobile Kit", "applicationCategory": "DeveloperApplication" } },
-      { "@type": "Offer", "price": "99.00", "priceCurrency": "USD", "itemOffered": { "@type": "Product", "name": "All-Access Bundle + Catalyst-X Bonus" } }
+      { "@type": "Offer", "price": "29.00", "priceCurrency": "USD", "itemOffered": { "@type": "SoftwareApplication", "name": "SolTerm — Rust + Solana Terminal (TUI & CLI)", "applicationCategory": "DeveloperApplication" } },
+      { "@type": "Offer", "price": "99.00", "priceCurrency": "USD", "itemOffered": { "@type": "Product", "name": "All-Access Bundle (5 Kits) + Catalyst-X Bonus" } }
     ]
   }
   </script>
@@ -565,7 +566,7 @@
 
       <div class="section-head" id="catalog">
         <h2>Catalog</h2>
-        <span>4 packages · verified clean</span>
+        <span>5 packages · verified clean</span>
       </div>
 
       <ul class="catalog">
@@ -663,17 +664,48 @@
           </div>
         </li>
 
+        <li class="kit-row" data-kit="solterm">
+          <div>
+            <div class="kit-title-row">
+              <h3>SolTerm — Rust + Solana Terminal (TUI &amp; CLI)</h3>
+              <span class="kit-stack">Rust · Crossterm · Ed25519 · JSON-RPC</span>
+            </div>
+            <p class="kit-desc">
+              Keyboard-first Solana developer terminal and scriptable <code>--json</code> CLI using pure-Rust crypto (<code>bs58</code>, <code>sha2</code>, <code>curve25519-dalek</code>) — works even without the <code>solana</code> CLI installed. Zero private keys handled.
+            </p>
+            <p class="kit-proof">
+              6/6 cargo test passing<span class="sep">|</span>NO_COLOR &amp; reduced motion<span class="sep">|</span>13 files · 46.8 KB zip
+            </p>
+            <details class="spec">
+              <summary>Included files &amp; test details</summary>
+              <div class="spec-body">
+                <ul>
+                  <li>4 views: <code>Overview</code> (TPS sparkline, fees, epoch), <code>Inspect</code> (auto-detect address/tx + logs + Rust snippet), <code>Tools</code> (offline SOL↔Lamports, Ed25519 curve check, PDA deriver), <code>Rust</code> (toolchain doctor)</li>
+                  <li>Full CLI subcommands with <code>--json</code>, <code>--cluster</code>, and <code>--rpc</code></li>
+                  <li>Includes <code>DESIGN.md</code>, <code>design-system/tokens.json</code>, MIT license</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+          <div class="kit-buy">
+            <div class="price-usd">$29</div>
+            <div class="price-inr">₹2,500 via UPI</div>
+            <a class="btn" href="https://checkout.dodopayments.com/buy/pdt_0NuqUlHm2UeynHiGFqZKQ?singlePage=true" target="_blank" rel="noopener">Buy — $29</a>
+            <button type="button" class="link-btn" onclick="selectKit('solterm')">UPI / USDC</button>
+          </div>
+        </li>
+
         <li class="kit-row bundle-row" data-kit="bundle">
           <div>
             <div class="kit-title-row">
-              <h3>All-Access Bundle + Catalyst-X Bonus</h3>
-              <span class="kit-stack">All 4 ZIPs · save $58</span>
+              <h3>All-Access Bundle (5 Kits) + Catalyst-X Bonus</h3>
+              <span class="kit-stack">All 5 ZIPs · save $87</span>
             </div>
             <p class="kit-desc">
-              Includes Hypernova Rust Kit, Lighter Zero-Fee Bot Kit, SolSight RWA Mobile Kit, plus the <strong>Catalyst-X Crypto News NLP Alert Kit</strong> (5/5 unittest passing, 30 KB) free.
+              Includes Hypernova Rust Kit, Lighter Zero-Fee Bot Kit, SolSight RWA Mobile Kit, <strong>SolTerm Rust + Solana Terminal</strong>, plus the <strong>Catalyst-X Crypto News NLP Alert Kit</strong> (5/5 unittest passing, 30 KB) free.
             </p>
             <p class="kit-proof">
-              36/36 Python &amp; Rust unit tests passing<span class="sep">|</span>backend tsc ok<span class="sep">|</span>4 clean archives
+              42/42 Python &amp; Rust unit tests passing<span class="sep">|</span>backend tsc ok<span class="sep">|</span>5 clean archives
             </p>
           </div>
           <div class="kit-buy">
@@ -832,8 +864,15 @@
         note: "SolSight RWA Kit",
         dodoUrl: "https://checkout.dodopayments.com/buy/pdt_0NupfBeiUwengI7xVom5Y?singlePage=true"
       },
+      solterm: {
+        name: "SolTerm — Rust + Solana Terminal (TUI & CLI)",
+        usd: 29,
+        inr: 2500,
+        note: "SolTerm Rust TUI",
+        dodoUrl: "https://checkout.dodopayments.com/buy/pdt_0NuqUlHm2UeynHiGFqZKQ?singlePage=true"
+      },
       bundle: {
-        name: "All-Access Bundle + Catalyst-X Bonus",
+        name: "All-Access Bundle (5 Kits) + Catalyst-X Bonus",
         usd: 99,
         inr: 8400,
         note: "All-Access Bundle",
