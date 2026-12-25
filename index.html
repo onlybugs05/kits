@@ -3,299 +3,810 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>OnlyBugs Engineering Kits — Production Rust, Python & Solana Source Bundles</title>
-  <meta name="description" content="Battle-tested, source-available Rust trading execution, Python zero-fee DEX bot, and Solana Mobile RWA starter kits. Instant download. Verified passing tests." />
+  <title>Hrushikesh Jetti — Engineering Source Kits</title>
+  <meta name="description" content="Source-available Rust, Python, and Solana Mobile starter kits with verified passing test suites. Direct USDC, UPI, and Dodo Payments." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #080a0f;
-      --surface: #0f141d;
-      --surface-2: #151c28;
-      --border: #232d3f;
-      --text: #eef2f7;
-      --muted: #98a6bc;
-      --accent: #38e8b0;
-      --accent-2: #60a5fa;
-      --warn: #fbbf24;
-      --radius: 14px;
+      --paper: #f7f6f2;
+      --paper-alt: #efece4;
+      --rule: #d6d1c6;
+      --rule-strong: #1a1916;
+      --ink: #1a1916;
+      --muted: #56534b;
+      --accent: #9a3412;
+      --accent-hover: #7c2d12;
+      --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at 20% -10%, rgba(56, 232, 176, 0.12), transparent 40%),
-                  radial-gradient(circle at 85% 0%, rgba(96, 165, 250, 0.12), transparent 45%),
-                  var(--bg);
-      color: var(--text);
-      line-height: 1.55;
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    ::selection { background: #9a3412; color: #f7f6f2; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
       -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 80px; }
+
+    body {
+      margin: 0;
+      padding: 0 24px 96px;
+      line-height: 1.55;
+      font-size: 15.5px;
+    }
+
+    a {
+      color: var(--ink);
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      text-decoration-color: var(--rule);
+      transition: text-decoration-color 0.15s ease, color 0.15s ease;
+    }
+    a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Header */
     header {
-      display: flex; justify-content: space-between; align-items: center;
-      padding-bottom: 24px; border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 28px 0 18px;
+      border-bottom: 1.5px solid var(--rule-strong);
+      flex-wrap: wrap;
     }
-    .brand { font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
-    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
-    .nav-links a { color: var(--muted); text-decoration: none; }
-    .nav-links a:hover { color: var(--text); }
+    .wordmark {
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+    }
+    .wordmark span {
+      font-weight: 400;
+      color: var(--muted);
+    }
+    nav {
+      display: flex;
+      gap: 20px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    nav a { text-decoration: none; color: var(--muted); }
+    nav a:hover { color: var(--ink); }
 
-    .hero { padding: 64px 0 42px; text-align: center; max-width: 780px; margin: 0 auto; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 14px; border-radius: 999px;
-      background: rgba(56, 232, 176, 0.1); border: 1px solid rgba(56, 232, 176, 0.3);
-      color: var(--accent); font-size: 0.8rem; font-weight: 600; margin-bottom: 22px;
+    /* Intro */
+    .intro {
+      padding: 56px 0 44px;
+      max-width: 680px;
     }
-    h1 { font-size: clamp(2rem, 5vw, 3.35rem); line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 18px; }
-    h1 span { color: var(--accent); }
-    .lead { font-size: 1.1rem; color: var(--muted); margin-bottom: 30px; }
-    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .intro h1 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(2.1rem, 4.6vw, 3.15rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin: 0 0 20px;
+      text-wrap: balance;
+    }
+    .intro p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 1.03rem;
+      max-width: 62ch;
+    }
+    .intro p strong { color: var(--ink); font-weight: 600; }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      margin-top: 24px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Section headings */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--rule-strong);
+      margin-top: 40px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .section-head span {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Catalog Rows */
+    .catalog { list-style: none; margin: 0; padding: 0; }
+    .kit-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 170px;
+      gap: 24px 32px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--rule);
+      transition: background-color 0.15s ease;
+    }
+    .kit-row.is-selected {
+      background: var(--paper-alt);
+      margin: 0 -16px;
+      padding: 28px 16px;
+      border-bottom-color: var(--ink);
+    }
+    .kit-title-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .kit-row h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 1.38rem;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+    .kit-stack {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .kit-desc {
+      margin: 0 0 12px;
+      color: var(--muted);
+      max-width: 60ch;
+      font-size: 0.96rem;
+    }
+    .kit-proof {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--ink);
+    }
+    .kit-proof .sep { color: var(--rule); margin: 0 8px; }
+
+    details.spec {
+      margin-top: 12px;
+    }
+    details.spec summary {
+      cursor: pointer;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 500;
+      width: fit-content;
+      list-style: none;
+    }
+    details.spec summary::-webkit-details-marker { display: none; }
+    details.spec summary::before {
+      content: "+ ";
+      font-family: var(--mono);
+      color: var(--accent);
+    }
+    details.spec[open] summary::before { content: "− "; }
+    details.spec summary:hover { color: var(--ink); }
+    .spec-body {
+      margin-top: 10px;
+      padding: 12px 14px;
+      background: var(--paper-alt);
+      font-size: 0.85rem;
+      color: var(--ink);
+    }
+    .kit-row.is-selected .spec-body {
+      background: var(--paper);
+    }
+    .spec-body ul {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 4px;
+    }
+    .spec-body code {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+    }
+
+    .kit-buy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: flex-start;
+      gap: 4px;
+      text-align: right;
+    }
+    .price-usd {
+      font-family: var(--mono);
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .price-inr {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 10px;
+    }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 13px 22px; border-radius: 10px; font-weight: 700; font-size: 0.95rem;
-      text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: transform .15s, border-color .15s, background .15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--sans);
+      font-size: 0.87rem;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 4px;
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
     }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-primary { background: var(--accent); color: #05130f; }
-    .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
-    .btn-ghost:hover { border-color: var(--accent-2); }
-    .trust {
-      margin-top: 28px; display: flex; gap: 22px; justify-content: center; flex-wrap: wrap;
-      font-size: 0.84rem; color: var(--muted);
+    .btn:hover { background: var(--ink); color: var(--paper); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #f7f6f2;
     }
-    .trust strong { color: var(--text); }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #f7f6f2;
+    }
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-family: var(--mono);
+    }
 
-    .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px; margin-top: 40px;
+    /* Bundle note row */
+    .bundle-row {
+      background: var(--paper-alt);
+      margin: 0 -16px;
+      padding: 28px 16px;
+      border-bottom: 1.5px solid var(--rule-strong);
     }
-    .card {
-      background: linear-gradient(180deg, var(--surface) 0%, #0b0f17 100%);
-      border: 1px solid var(--border); border-radius: var(--radius); padding: 26px;
-      display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .card.featured {
-      border-color: rgba(56, 232, 176, 0.55);
-      box-shadow: 0 0 0 1px rgba(56, 232, 176, 0.15), 0 20px 60px rgba(0, 0, 0, 0.45);
-    }
-    .tag {
-      display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.06em; color: var(--accent-2); margin-bottom: 10px;
-    }
-    .card.featured .tag { color: var(--accent); }
-    .card h2 { font-size: 1.32rem; margin-bottom: 8px; letter-spacing: -0.02em; }
-    .price-row { display: flex; align-items: baseline; gap: 8px; margin: 14px 0 16px; }
-    .price { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.03em; }
-    .price-sub { font-size: 0.86rem; color: var(--muted); }
-    .desc { font-size: 0.93rem; color: var(--muted); margin-bottom: 18px; }
-    ul.features { list-style: none; margin-bottom: 24px; display: grid; gap: 9px; font-size: 0.9rem; }
-    ul.features li { display: flex; gap: 9px; align-items: flex-start; }
-    ul.features li::before { content: "✓"; color: var(--accent); font-weight: 800; flex-shrink: 0; }
-    .card .btn { width: 100%; }
 
-    .bundle-bar {
-      margin-top: 26px; padding: 28px; border-radius: var(--radius);
-      background: linear-gradient(120deg, rgba(56,232,176,0.12), rgba(96,165,250,0.12));
-      border: 1px solid rgba(56,232,176,0.4);
-      display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between;
+    /* Checkout Panel */
+    .checkout {
+      margin-top: 56px;
+      background: var(--paper-alt);
+      padding: 32px;
+      border-top: 2px solid var(--ink);
     }
-    .bundle-bar h3 { font-size: 1.4rem; margin-bottom: 6px; }
-    .bundle-bar p { color: var(--muted); max-width: 600px; font-size: 0.95rem; }
-    .bundle-cta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 36px;
+      align-items: start;
+    }
+    .checkout h2 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+    }
+    .selected-summary {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin: 0 0 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .selected-summary strong { color: var(--ink); }
 
-    .section { margin-top: 64px; }
-    .section h2 { font-size: 1.65rem; letter-spacing: -0.02em; margin-bottom: 10px; }
-    .section p.sub { color: var(--muted); margin-bottom: 24px; }
+    .rail {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .rail:last-child { border-bottom: 0; padding-bottom: 0; }
+    .rail-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .rail-head h3 {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .rail-head span {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .rail p {
+      margin: 0 0 10px;
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+    .copy-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .mono-val {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 7px 10px;
+      border-radius: 3px;
+      color: var(--ink);
+      word-break: break-all;
+      flex: 1 1 220px;
+    }
+    .actions-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .qr-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .qr-frame {
+      background: #ffffff;
+      border: 1px solid var(--rule);
+      padding: 14px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .qr-frame img {
+      display: block;
+      width: 196px;
+      height: 196px;
+      image-rendering: pixelated;
+    }
+    .qr-caption {
+      font-size: 0.83rem;
+      color: var(--muted);
+      max-width: 34ch;
+    }
+    .qr-caption strong { color: var(--ink); }
+    .warn-text {
+      color: var(--accent);
+      font-weight: 600;
+    }
 
-    .honesty-box {
-      background: rgba(251, 191, 36, 0.06); border: 1px solid rgba(251, 191, 36, 0.3);
-      border-radius: var(--radius); padding: 22px 24px; font-size: 0.92rem; color: #e9d8a6;
+    /* Editorial note */
+    .note {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 24px;
     }
-    .honesty-box strong { color: var(--warn); }
-
-    .pay-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px;
+    .note h2 {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
     }
-    .pay-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+    .note p {
+      margin: 0 0 12px;
+      font-size: 0.94rem;
+      color: var(--muted);
+      max-width: 65ch;
     }
-    .pay-card h4 { font-size: 0.95rem; margin-bottom: 6px; }
-    .pay-card p { font-size: 0.85rem; color: var(--muted); word-break: break-word; }
-    code {
-      background: var(--surface-2); padding: 2px 6px; border-radius: 5px; font-size: 0.82rem; color: var(--accent);
-    }
+    .note p:last-child { margin-bottom: 0; }
+    .note strong { color: var(--ink); }
 
     footer {
-      margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--border);
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-      font-size: 0.84rem; color: var(--muted);
+      margin-top: 64px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.83rem;
+      color: var(--muted);
     }
-    footer a { color: var(--muted); }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      padding: 9px 16px;
+      border-radius: 4px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 720px) {
+      body { padding: 0 16px 72px; }
+      .intro { padding: 36px 0 28px; }
+      .kit-row { grid-template-columns: 1fr; gap: 16px; }
+      .kit-row.is-selected, .bundle-row { margin: 0 -10px; padding: 24px 10px; }
+      .kit-buy { align-items: flex-start; text-align: left; }
+      .price-inr { margin-bottom: 8px; }
+      .checkout { padding: 22px 16px; }
+      .checkout-grid { grid-template-columns: 1fr; gap: 28px; }
+      .note { grid-template-columns: 1fr; gap: 10px; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div class="container">
     <header>
-      <div class="brand"><span class="dot"></span> OnlyBugs Engineering Kits</div>
-      <nav class="nav-links">
-        <a href="#kits">Kits</a>
-        <a href="#bundle">All-Access</a>
-        <a href="#pay">Direct Pay</a>
+      <a class="wordmark" href="#top">Hrushikesh Jetti <span>/ software kits</span></a>
+      <nav aria-label="Primary">
+        <a href="#catalog">Catalog</a>
+        <a href="#checkout">Buy</a>
+        <a href="#disclosure">Disclosure</a>
         <a href="https://github.com/onlybugs05" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://x.com/OnlyBugs05" target="_blank" rel="noopener">X</a>
+        <a href="https://x.com/OnlyBugs05" target="_blank" rel="noopener">@OnlyBugs05</a>
       </nav>
     </header>
 
-    <section class="hero">
-      <div class="pill">Instant ZIP Delivery · Zero Secrets · Verified Tests</div>
-      <h1>Skip 6 weeks of boilerplate.<br/>Ship <span>real crypto &amp; bot infra</span> today.</h1>
-      <p class="lead">
-        Source-available Rust, Python, and Solana Mobile starter kits built by
-        <strong>Hrushikesh Jetti (@onlybugs05)</strong> — Emergent Ventures grantee for <code>sol-fastlane</code>
-        and open-source Anchor v2 contributor.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#kits">Browse Kits ($39–$99)</a>
-        <a class="btn btn-ghost" href="#pay">Instant USDC / UPI / PayPal</a>
-      </div>
-      <div class="trust">
-        <span><strong>26/26</strong> Rust tests passing</span>
-        <span><strong>5/5</strong> Python tests passing</span>
-        <span><strong>Adversarial backtest</strong> included</span>
-        <span><strong>No fake ROI claims</strong></span>
-      </div>
-    </section>
+    <main id="top">
+      <section class="intro">
+        <h1>Clean Rust, Python, and Solana source kits — without the hype.</h1>
+        <p>
+          These are working codebases extracted from my own builds, scrubbed of every secret, and tested from clean archives.
+          Built by <strong>@onlybugs05</strong> — Emergent Ventures grant recipient for <code>sol-fastlane</code> and Anchor v2 contributor.
+        </p>
+        <div class="meta-strip">
+          <span>Single-user commercial license</span>
+          <span>Instant ZIP delivery</span>
+          <span>USDC · UPI · Dodo Payments</span>
+        </div>
+      </section>
 
-    <section id="kits" class="grid">
-      <article class="card">
-        <div>
-          <span class="tag">Python · Lighter DEX SDK</span>
-          <h2>Lighter Zero-Fee Bot Kit</h2>
-          <div class="price-row">
-            <span class="price">$39</span>
-            <span class="price-sub">one-time · source ZIP</span>
+      <div class="section-head" id="catalog">
+        <h2>Catalog</h2>
+        <span>4 packages · verified clean</span>
+      </div>
+
+      <ul class="catalog">
+        <li class="kit-row is-selected" data-kit="hypernova">
+          <div>
+            <div class="kit-title-row">
+              <h3>Hypernova Rust Execution Kit</h3>
+              <span class="kit-stack">Rust · Tokio · Node.js · Python</span>
+            </div>
+            <p class="kit-desc">
+              Async perpetuals execution engine with WebSocket account streaming, fee-aware dual-floor risk sizing, a lightweight live monitoring dashboard, and a punitive adversarial backtest harness.
+            </p>
+            <p class="kit-proof">
+              26/26 cargo test passing<span class="sep">|</span>server.js syntax ok<span class="sep">|</span>43 files · 189.6 KB zip
+            </p>
+            <details class="spec">
+              <summary>Included files &amp; test details</summary>
+              <div class="spec-body">
+                <ul>
+                  <li><code>src/</code> — client, risk guard, <code>stream.rs</code>, 1H Donchian &amp; Dual Swing engine, Telegram notifier</li>
+                  <li><code>dashboard/</code> — local Node.js + HTML real-time monitoring UI</li>
+                  <li><code>research/</code> — <code>audit.py</code>, <code>strategy.py</code>, <code>ADVERSARIAL_BACKTEST_REPORT.md</code></li>
+                  <li>Deployment templates: <code>deploy.sh</code>, <code>hypernova_bot.service</code>, <code>.env.example</code></li>
+                </ul>
+              </div>
+            </details>
           </div>
-          <p class="desc">
-            Async dual-engine starter built on the official <code>lighter-sdk</code> for zero-fee Maker/Taker perp accounts.
-          </p>
-          <ul class="features">
-            <li>Hyperliquid + Lighter WebSocket lead-lag &amp; wall detector</li>
-            <li>3-stage progressive profit ratchet &amp; 4-tier risk governor</li>
-            <li>Dry-run paper mode default + <code>pytest</code> suite (5/5 passing)</li>
-            <li>Production <code>systemd</code> unit + <code>.env.example</code></li>
-          </ul>
-        </div>
-        <a class="btn btn-ghost" href="#pay" onclick="selectKit('Lighter Zero-Fee Bot Kit — $39')">Get Lighter Kit — $39</a>
-      </article>
-
-      <article class="card featured">
-        <div>
-          <span class="tag">Most Complete · Rust + Node + Python</span>
-          <h2>Hypernova Rust Execution Kit</h2>
-          <div class="price-row">
-            <span class="price">$49</span>
-            <span class="price-sub">one-time · source ZIP</span>
+          <div class="kit-buy">
+            <div class="price-usd">$49</div>
+            <div class="price-inr">₹4,200 via UPI</div>
+            <button type="button" class="btn btn-primary" onclick="selectKit('hypernova')">Select kit</button>
           </div>
-          <p class="desc">
-            Full Tokio/Rust perp execution framework, live web dashboard, AND our brutal adversarial backtest harness.
-          </p>
-          <ul class="features">
-            <li>Async REST + <code>StreamAccountEvents</code> WebSocket client</li>
-            <li>Dual-floor fee-aware risk guard + 1H Donchian / Dual Swing engine</li>
-            <li>Real-time Node.js + HTML monitoring dashboard included</li>
-            <li>Adversarial backtest suite (<code>audit.py</code>) + honest report</li>
-            <li><strong>26/26</strong> unit tests passing (<code>cargo test</code>)</li>
-          </ul>
-        </div>
-        <a class="btn btn-primary" href="#pay" onclick="selectKit('Hypernova Rust Execution Kit — $49')">Get Hypernova Kit — $49</a>
-      </article>
+        </li>
 
-      <article class="card">
-        <div>
-          <span class="tag">Solana Mobile · Expo + Express</span>
-          <h2>SolSight RWA Mobile Kit</h2>
-          <div class="price-row">
-            <span class="price">$49</span>
-            <span class="price-sub">one-time · source ZIP</span>
+        <li class="kit-row" data-kit="lighter">
+          <div>
+            <div class="kit-title-row">
+              <h3>Lighter Zero-Fee Bot Kit</h3>
+              <span class="kit-stack">Python · lighter-sdk · WebSockets</span>
+            </div>
+            <p class="kit-desc">
+              Dual-engine starter built on the official <code>lighter-sdk</code> for zero-fee Maker/Taker perp accounts. Streams Hyperliquid and Lighter books side-by-side with dry-run mode on by default.
+            </p>
+            <p class="kit-proof">
+              5/5 pytest passing<span class="sep">|</span>dry-run default<span class="sep">|</span>14 files · 30.7 KB zip
+            </p>
+            <details class="spec">
+              <summary>Included files &amp; test details</summary>
+              <div class="spec-body">
+                <ul>
+                  <li><code>engine.py</code>, <code>feeds.py</code>, <code>bot.py</code>, <code>lighter_client.py</code>, <code>risk.py</code></li>
+                  <li>3-stage progressive profit ratchet and 4-tier regime health governor</li>
+                  <li><code>tests/</code> (5 passing), <code>requirements.txt</code>, <code>lighter_bot.service</code>, <code>.env.example</code></li>
+                </ul>
+              </div>
+            </details>
           </div>
-          <p class="desc">
-            Native Android Solana Mobile Wallet Adapter (MWA) app + secure TypeScript backend proxy for CoinGecko RWA &amp; Jupiter.
-          </p>
-          <ul class="features">
-            <li>QR camera lens, shake-to-discover deck &amp; Android home widget</li>
-            <li>SIWS + Seeker Genesis Token (SGT) server-side verification</li>
-            <li>Express proxy keeps API keys completely out of the APK</li>
-            <li>Interactive browser UI preview (<code>looks.html</code>) included</li>
-          </ul>
-        </div>
-        <a class="btn btn-ghost" href="#pay" onclick="selectKit('SolSight RWA Mobile Kit — $49')">Get SolSight Kit — $49</a>
-      </article>
-    </section>
+          <div class="kit-buy">
+            <div class="price-usd">$39</div>
+            <div class="price-inr">₹3,300 via UPI</div>
+            <button type="button" class="btn" onclick="selectKit('lighter')">Select kit</button>
+          </div>
+        </li>
 
-    <section id="bundle" class="bundle-bar">
-      <div>
-        <h3>All-Access Builder Bundle (All 3 Kits)</h3>
-        <p>Get <strong>Lighter Bot Kit + Hypernova Rust Kit + SolSight Mobile Kit</strong> + FREE <strong>Catalyst-X Crypto News NLP Kit</strong> (5/5 tests) with commercial single-user license.</p>
-      </div>
-      <div class="bundle-cta">
+        <li class="kit-row" data-kit="solsight">
+          <div>
+            <div class="kit-title-row">
+              <h3>SolSight RWA Mobile Kit</h3>
+              <span class="kit-stack">Expo · Solana MWA · Express · TS</span>
+            </div>
+            <p class="kit-desc">
+              Native Android Solana Mobile Wallet Adapter app paired with an Express proxy so API keys never ship inside the APK. Covers CoinGecko RWA lookups, Jupiter swaps, and Seeker Genesis Token auth.
+            </p>
+            <p class="kit-proof">
+              backend tsc --noEmit ok<span class="sep">|</span>Android widget + QR lens<span class="sep">|</span>387 files · 3.68 MB zip
+            </p>
+            <details class="spec">
+              <summary>Included files &amp; test details</summary>
+              <div class="spec-body">
+                <ul>
+                  <li><code>mobile/</code> — Expo React Native app, QR camera lens, shake deck, Android home widget</li>
+                  <li><code>backend/</code> — TypeScript Express proxy for CoinGecko RWA, Jupiter, SIWS + SGT verification</li>
+                  <li><code>looks.html</code> — standalone interactive UI preview you can open in any browser</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+          <div class="kit-buy">
+            <div class="price-usd">$49</div>
+            <div class="price-inr">₹4,200 via UPI</div>
+            <button type="button" class="btn" onclick="selectKit('solsight')">Select kit</button>
+          </div>
+        </li>
+
+        <li class="kit-row bundle-row" data-kit="bundle">
+          <div>
+            <div class="kit-title-row">
+              <h3>All-Access Bundle + Catalyst-X Bonus</h3>
+              <span class="kit-stack">All 4 ZIPs · save $38</span>
+            </div>
+            <p class="kit-desc">
+              Includes Hypernova Rust Kit, Lighter Zero-Fee Bot Kit, SolSight RWA Mobile Kit, plus the <strong>Catalyst-X Crypto News NLP Alert Kit</strong> (5/5 unittest passing, 30 KB) free.
+            </p>
+            <p class="kit-proof">
+              36/36 Python &amp; Rust unit tests passing<span class="sep">|</span>backend tsc ok<span class="sep">|</span>4 clean archives
+            </p>
+          </div>
+          <div class="kit-buy">
+            <div class="price-usd">$99</div>
+            <div class="price-inr">₹8,400 via UPI</div>
+            <button type="button" class="btn" onclick="selectKit('bundle')">Select bundle</button>
+          </div>
+        </li>
+      </ul>
+
+      <section class="checkout" id="checkout" aria-labelledby="checkout-heading">
+        <div class="checkout-grid">
+          <div>
+            <h2 id="checkout-heading">Direct checkout</h2>
+            <p class="selected-summary" id="selected-summary">
+              Selected: <strong>Hypernova Rust Execution Kit</strong> — <strong>$49</strong> USD (<strong>₹4,200</strong> INR). After payment, email or DM your tx hash / screenshot for immediate ZIP delivery.
+            </p>
+
+            <div class="rail">
+              <div class="rail-head">
+                <h3>UPI (India instant)</h3>
+                <span id="upi-amount-label">₹4,200</span>
+              </div>
+              <div class="copy-line">
+                <span class="mono-val" id="upi-id">manjulajetti@kotak</span>
+                <button type="button" class="btn btn-sm" onclick="copyText('manjulajetti@kotak', 'UPI ID copied')">Copy</button>
+              </div>
+              <div class="actions-row">
+                <a class="btn btn-sm" id="upi-pay-link" href="upi://pay?pa=manjulajetti@kotak&pn=Hrushikesh%20Jetti&am=4200&cu=INR&tn=Hypernova%20Rust%20Kit">Open UPI app</a>
+              </div>
+            </div>
+
+            <div class="rail">
+              <div class="rail-head">
+                <h3>USDC (EVM networks)</h3>
+                <span id="usdc-amount-label">49 USDC</span>
+              </div>
+              <p>Supported: <strong>Base, Arbitrum, Optimism, Ethereum, BNB</strong> (+59 EVM chains). <span class="warn-text">Do not send Solana SPL USDC to this 0x address.</span></p>
+              <div class="copy-line">
+                <span class="mono-val" id="usdc-addr">0x8ccf26268c47747201487a00f2399f4652220881</span>
+                <button type="button" class="btn btn-sm" onclick="copyText('0x8ccf26268c47747201487a00f2399f4652220881', 'USDC address copied')">Copy</button>
+              </div>
+            </div>
+
+            <div class="rail">
+              <div class="rail-head">
+                <h3>Card checkout (Dodo Payments)</h3>
+                <span>Verified merchant</span>
+              </div>
+              <p id="dodo-note">Request a Dodo Payments card checkout link by email or X DM — issued immediately for any kit above.</p>
+              <div class="actions-row">
+                <a class="btn btn-primary" id="order-email-btn" href="mailto:hrushikeshjetti13@gmail.com?subject=Order%3A%20Hypernova%20Rust%20Execution%20Kit%20(%2449)&body=Hi%20Hrushikesh%2C%0A%0AI'd%20like%20to%20purchase%20Hypernova%20Rust%20Execution%20Kit%20(%2449).%0APayment%20method%3A%20%5BUPI%20%2F%20USDC%20%2F%20Dodo%20Card%20Link%5D%0ATx%20hash%20or%20reference%20(if%20paid)%3A%20%0A%0AThanks!">Email to confirm / get ZIP</a>
+                <a class="btn" href="https://x.com/OnlyBugs05" target="_blank" rel="noopener">DM @OnlyBugs05</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="qr-panel">
+            <div class="qr-frame">
+              <img src="usdc-qr.png" alt="QR code for EVM USDC receiving address 0x8ccf26268c47747201487a00f2399f4652220881" width="196" height="196" />
+            </div>
+            <p class="qr-caption">
+              <strong>Scan for EVM USDC</strong> (Base, Arbitrum, Optimism, Ethereum, BNB). Verify the address starts with <code>0x8ccf</code> and ends with <code>0881</code> before sending.
+            </p>
+            <p class="qr-caption">
+              Every bundle includes a clean commercial single-user license (<code style="font-family:var(--mono);font-size:0.78rem;color:var(--ink);">LICENSE-COMMERCIAL.txt</code>). No resale or redistribution.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="note" id="disclosure">
+        <h2>Honest disclosure</h2>
         <div>
-          <div style="font-size:0.85rem;color:var(--muted);text-decoration:line-through;text-align:right;">$137 value</div>
-          <div style="font-size:2rem;font-weight:800;">$99</div>
-        </div>
-        <a class="btn btn-primary" href="#pay" onclick="selectKit('All-Access Builder Bundle (3 Kits) — $99')">Buy All 3 — $99</a>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="honesty-box">
-        <strong>Honest Engineering Disclaimer:</strong> These are <strong>infrastructure starter kits</strong>, not guaranteed profit machines.
-        Every trading kit defaults to dry-run/paper mode, and the Hypernova bundle intentionally includes our
-        <em>adversarial backtest report</em> showing why the legacy L2 Whale-Wall strategy failed strict out-of-sample testing (marked DO NOT TRADE).
-        Buy these kits to save weeks of engineering, WebSocket plumbing, risk-guard architecture, and Solana Mobile setup — always test your own edge before risking capital.
-      </div>
-    </section>
-
-    <section id="pay" class="section">
-      <h2>Instant Purchase &amp; Delivery</h2>
-      <p class="sub" id="selected-label">Selected: <strong>Pick any kit above</strong>. Instant delivery via encrypted ZIP link within minutes of payment confirmation.</p>
-      <div class="pay-grid">
-        <div class="pay-card">
-          <h4>1. Direct USDC (0% Fee · Fastest)</h4>
-          <p>Base, Arbitrum, or Solana USDC accepted. Request the fresh deposit address via email or X DM below.</p>
-        </div>
-        <div class="pay-card">
-          <h4>2. UPI (India Instant)</h4>
-          <p>₹3,300 (Lighter) · ₹4,200 (Hypernova or SolSight) · ₹8,400 (All-Access Bundle + Catalyst-X Bonus).</p>
-        </div>
-        <div class="pay-card">
-          <h4>3. PayPal / Card / Intl. Bank</h4>
-          <p>Global buyers welcome — fast checkout invoice link issued on request for cards &amp; PayPal.</p>
-        </div>
-        <div class="pay-card">
-          <h4>4. Order Now (Instant Reply)</h4>
           <p>
-            <a id="order-email-link" href="mailto:hrushikeshjetti13@gmail.com?subject=Engineering%20Kit%20Order&body=Hi%20Hrushikesh%2C%0A%0AI'd%20like%20to%20buy%3A%20%5BKit%20Name%5D%0APreferred%20payment%20rail%3A%20%5BUSDC%20%2F%20UPI%20%2F%20PayPal%20%2F%20Card%5D%0A%0AThanks!" style="color:#38e8b0;font-weight:700;">hrushikeshjetti13@gmail.com</a><br/>
-            or DM <strong>"KIT"</strong> to <a href="https://x.com/OnlyBugs05" target="_blank" rel="noopener" style="color:#60a5fa;font-weight:700;">@OnlyBugs05 on X</a>.
+            <strong>None of these kits guarantee trading profits.</strong> The Hypernova bundle deliberately ships with our December 2026 adversarial backtest report documenting why the legacy L2 whale-wall strategy failed strict out-of-sample testing (<strong>-0.57R/trade</strong>, profit factor <strong>0.48</strong>, marked do not trade).
+          </p>
+          <p>
+            Buy these kits for working WebSocket plumbing, risk-guard architecture, backtesting code, and Solana Mobile boilerplate that otherwise take weeks to write from scratch. All trading software defaults to dry-run/paper mode.
           </p>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
     <footer>
-      <span>© 2026 Hrushikesh Jetti (@onlybugs05). Source-available commercial single-user license.</span>
-      <span><a href="https://github.com/onlybugs05" target="_blank" rel="noopener">GitHub</a> · <a href="https://x.com/OnlyBugs05" target="_blank" rel="noopener">X / Twitter</a></span>
+      <span>© 2026 Hrushikesh Jetti · Hyderabad, India</span>
+      <span>
+        <a href="mailto:hrushikeshjetti13@gmail.com">hrushikeshjetti13@gmail.com</a>
+        &nbsp;·&nbsp;
+        <a href="https://github.com/onlybugs05" target="_blank" rel="noopener">GitHub</a>
+        &nbsp;·&nbsp;
+        <a href="https://x.com/OnlyBugs05" target="_blank" rel="noopener">X</a>
+      </span>
     </footer>
   </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
+
   <script>
-    function selectKit(label) {
-      var el = document.getElementById("selected-label");
-      if (el) el.innerHTML = 'Selected: <strong style="color:#38e8b0;">' + label + '</strong>. Click email or DM @OnlyBugs05 below for instant payment details &amp; ZIP delivery.';
-      var mail = document.getElementById("order-email-link");
-      if (mail) {
-        var subj = encodeURIComponent("Order: " + label);
-        var body = encodeURIComponent("Hi Hrushikesh,\n\nI'd like to buy: " + label + "\nPreferred payment rail: [USDC Base / Arbitrum / Solana / UPI / PayPal / Card]\n\nThanks!");
-        mail.href = "mailto:hrushikeshjetti13@gmail.com?subject=" + subj + "&body=" + body;
+    const KITS = {
+      hypernova: {
+        name: "Hypernova Rust Execution Kit",
+        usd: 49,
+        inr: 4200,
+        note: "Hypernova Rust Kit",
+        dodoUrl: ""
+      },
+      lighter: {
+        name: "Lighter Zero-Fee Bot Kit",
+        usd: 39,
+        inr: 3300,
+        note: "Lighter Bot Kit",
+        dodoUrl: ""
+      },
+      solsight: {
+        name: "SolSight RWA Mobile Kit",
+        usd: 49,
+        inr: 4200,
+        note: "SolSight RWA Kit",
+        dodoUrl: ""
+      },
+      bundle: {
+        name: "All-Access Bundle + Catalyst-X Bonus",
+        usd: 99,
+        inr: 8400,
+        note: "All-Access Bundle",
+        dodoUrl: ""
       }
+    };
+
+    function selectKit(id) {
+      const k = KITS[id];
+      if (!k) return;
+
+      document.querySelectorAll(".kit-row").forEach((row) => {
+        const active = row.dataset.kit === id;
+        row.classList.toggle("is-selected", active);
+        const btn = row.querySelector("button.btn");
+        if (btn) {
+          btn.classList.toggle("btn-primary", active);
+          btn.textContent = active ? "Selected" : (row.dataset.kit === "bundle" ? "Select bundle" : "Select kit");
+        }
+      });
+
+      const summary = document.getElementById("selected-summary");
+      summary.innerHTML =
+        "Selected: <strong>" + k.name + "</strong> — <strong>$" + k.usd +
+        "</strong> USD (<strong>₹" + k.inr.toLocaleString("en-IN") +
+        "</strong> INR). After payment, email or DM your tx hash / screenshot for immediate ZIP delivery.";
+
+      document.getElementById("upi-amount-label").textContent = "₹" + k.inr.toLocaleString("en-IN");
+      document.getElementById("usdc-amount-label").textContent = k.usd + " USDC";
+      document.getElementById("upi-pay-link").href =
+        "upi://pay?pa=manjulajetti@kotak&pn=" + encodeURIComponent("Hrushikesh Jetti") +
+        "&am=" + k.inr + "&cu=INR&tn=" + encodeURIComponent(k.note);
+
+      const subj = encodeURIComponent("Order: " + k.name + " ($" + k.usd + ")");
+      const body = encodeURIComponent(
+        "Hi Hrushikesh,\n\nI'd like to purchase " + k.name + " ($" + k.usd + " / ₹" +
+        k.inr.toLocaleString("en-IN") + ").\nPayment method: [UPI / USDC / Dodo Card Link]\n" +
+        "Tx hash or reference (if paid): \n\nThanks!"
+      );
+      document.getElementById("order-email-btn").href =
+        "mailto:hrushikeshjetti13@gmail.com?subject=" + subj + "&body=" + body;
+
+      document.getElementById("checkout").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    let toastTimer;
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast(msg); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
     }
   </script>
 </body>
