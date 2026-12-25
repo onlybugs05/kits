@@ -659,12 +659,13 @@
 
             <div class="rail">
               <div class="rail-head">
-                <h3>Card checkout (Dodo Payments)</h3>
-                <span>Verified merchant</span>
+                <h3>Card / Apple Pay / Google Pay (Dodo Payments)</h3>
+                <span>Instant auto-delivery</span>
               </div>
-              <p id="dodo-note">Request a Dodo Payments card checkout link by email or X DM — issued immediately for any kit above.</p>
+              <p id="dodo-note">Automated checkout via Dodo Payments (verified merchant). Presigned ZIP download links are emailed immediately after payment.</p>
               <div class="actions-row">
-                <a class="btn btn-primary" id="order-email-btn" href="mailto:hrushikeshjetti13@gmail.com?subject=Order%3A%20Hypernova%20Rust%20Execution%20Kit%20(%2449)&body=Hi%20Hrushikesh%2C%0A%0AI'd%20like%20to%20purchase%20Hypernova%20Rust%20Execution%20Kit%20(%2449).%0APayment%20method%3A%20%5BUPI%20%2F%20USDC%20%2F%20Dodo%20Card%20Link%5D%0ATx%20hash%20or%20reference%20(if%20paid)%3A%20%0A%0AThanks!">Email to confirm / get ZIP</a>
+                <a class="btn btn-primary" id="dodo-pay-btn" href="#" target="_blank" rel="noopener" style="display:none;">Pay by Card (Dodo)</a>
+                <a class="btn" id="order-email-btn" href="mailto:hrushikeshjetti13@gmail.com?subject=Order%3A%20Hypernova%20Rust%20Execution%20Kit%20(%2449)&body=Hi%20Hrushikesh%2C%0A%0AI'd%20like%20to%20purchase%20Hypernova%20Rust%20Execution%20Kit%20(%2449).%0APayment%20method%3A%20%5BUPI%20%2F%20USDC%20%2F%20Dodo%20Card%20Link%5D%0ATx%20hash%20or%20reference%20(if%20paid)%3A%20%0A%0AThanks!">Email to confirm / get ZIP</a>
                 <a class="btn" href="https://x.com/OnlyBugs05" target="_blank" rel="noopener">DM @OnlyBugs05</a>
               </div>
             </div>
@@ -718,28 +719,28 @@
         usd: 49,
         inr: 4200,
         note: "Hypernova Rust Kit",
-        dodoUrl: ""
+        dodoUrl: "https://checkout.dodopayments.com/buy/pdt_0NupfBWkPpNubEPUO1odZ?singlePage=true"
       },
       lighter: {
         name: "Lighter Zero-Fee Bot Kit",
         usd: 39,
         inr: 3300,
         note: "Lighter Bot Kit",
-        dodoUrl: ""
+        dodoUrl: "https://checkout.dodopayments.com/buy/pdt_0NupfBb4e7YFHONfPN0sy?singlePage=true"
       },
       solsight: {
         name: "SolSight RWA Mobile Kit",
         usd: 49,
         inr: 4200,
         note: "SolSight RWA Kit",
-        dodoUrl: ""
+        dodoUrl: "https://checkout.dodopayments.com/buy/pdt_0NupfBeiUwengI7xVom5Y?singlePage=true"
       },
       bundle: {
         name: "All-Access Bundle + Catalyst-X Bonus",
         usd: 99,
         inr: 8400,
         note: "All-Access Bundle",
-        dodoUrl: ""
+        dodoUrl: "https://checkout.dodopayments.com/buy/pdt_0NupfBiZFuhfYXSv36oVe?singlePage=true"
       }
     };
 
@@ -778,6 +779,17 @@
       document.getElementById("order-email-btn").href =
         "mailto:hrushikeshjetti13@gmail.com?subject=" + subj + "&body=" + body;
 
+      const dodoBtn = document.getElementById("dodo-pay-btn");
+      if (dodoBtn) {
+        if (k.dodoUrl) {
+          dodoBtn.href = k.dodoUrl;
+          dodoBtn.textContent = "Pay $" + k.usd + " by Card (Dodo)";
+          dodoBtn.style.display = "inline-flex";
+          document.getElementById("dodo-note").textContent = "Automated checkout via Dodo Payments (verified merchant). Presigned ZIP download links are emailed immediately after payment.";
+        } else {
+          dodoBtn.style.display = "none";
+        }
+      }
       document.getElementById("checkout").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
@@ -806,6 +818,14 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
     }
+    if (KITS.hypernova.dodoUrl) {
+    const _init = document.getElementById("dodo-pay-btn");
+    if (_init) {
+      _init.href = KITS.hypernova.dodoUrl;
+      _init.textContent = "Pay $" + KITS.hypernova.usd + " by Card (Dodo)";
+      _init.style.display = "inline-flex";
+    }
+  }
   </script>
 </body>
 </html>
