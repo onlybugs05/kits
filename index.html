@@ -84,7 +84,8 @@
     }
     nav {
       display: flex;
-      gap: 20px;
+      flex-wrap: wrap;
+      gap: 10px 18px;
       font-size: 0.88rem;
       color: var(--muted);
     }
@@ -99,8 +100,8 @@
     .intro h1 {
       font-family: var(--serif);
       font-weight: 500;
-      font-size: clamp(2.1rem, 4.6vw, 3.15rem);
-      line-height: 1.12;
+      font-size: clamp(1.95rem, 4.1vw, 2.85rem);
+      line-height: 1.14;
       letter-spacing: -0.025em;
       margin: 0 0 20px;
       text-wrap: balance;
@@ -151,14 +152,12 @@
       display: grid;
       grid-template-columns: minmax(0, 1fr) 170px;
       gap: 24px 32px;
-      padding: 28px 0;
+      padding: 28px 16px;
       border-bottom: 1px solid var(--rule);
       transition: background-color 0.15s ease;
     }
     .kit-row.is-selected {
       background: var(--paper-alt);
-      margin: 0 -16px;
-      padding: 28px 16px;
       border-bottom-color: var(--ink);
     }
     .kit-title-row {
@@ -298,7 +297,6 @@
     /* Bundle note row */
     .bundle-row {
       background: var(--paper-alt);
-      margin: 0 -16px;
       padding: 28px 16px;
       border-bottom: 1.5px solid var(--rule-strong);
     }
@@ -470,8 +468,8 @@
     @media (max-width: 720px) {
       body { padding: 0 16px 72px; }
       .intro { padding: 36px 0 28px; }
-      .kit-row { grid-template-columns: 1fr; gap: 16px; }
-      .kit-row.is-selected, .bundle-row { margin: 0 -10px; padding: 24px 10px; }
+      .kit-row { grid-template-columns: 1fr; gap: 16px; padding: 24px 12px; }
+      .bundle-row { padding: 24px 12px; }
       .kit-buy { align-items: flex-start; text-align: left; }
       .price-inr { margin-bottom: 8px; }
       .checkout { padding: 22px 16px; }
@@ -495,7 +493,7 @@
 
     <main id="top">
       <section class="intro">
-        <h1>Clean Rust, Python, and Solana source kits — without the hype.</h1>
+        <h1>Clean Rust, Python, and Solana source kits, without the hype.</h1>
         <p>
           These are working codebases extracted from my own builds, scrubbed of every secret, and tested from clean archives.
           Built by <strong>@onlybugs05</strong> — Emergent Ventures grant recipient for <code>sol-fastlane</code> and Anchor v2 contributor.
