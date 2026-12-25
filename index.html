@@ -393,28 +393,44 @@
       margin-top: 10px;
     }
     .qr-panel {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+    .qr-item {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 14px;
+      gap: 10px;
     }
     .qr-frame {
       background: #ffffff;
       border: 1px solid var(--rule);
-      padding: 14px;
+      padding: 10px;
       border-radius: 4px;
       display: inline-block;
+      width: 100%;
+      max-width: 196px;
     }
     .qr-frame img {
       display: block;
-      width: 196px;
-      height: 196px;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
       image-rendering: pixelated;
     }
     .qr-caption {
-      font-size: 0.83rem;
+      font-size: 0.78rem;
       color: var(--muted);
-      max-width: 34ch;
+      line-height: 1.45;
+    }
+    .qr-note {
+      grid-column: 1 / -1;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding-top: 8px;
+      border-top: 1px solid var(--rule);
     }
     .qr-caption strong { color: var(--ink); }
     .warn-text {
@@ -649,15 +665,16 @@
 
             <div class="rail">
               <div class="rail-head">
-                <h3>UPI (India instant)</h3>
+                <h3>Merchant UPI (India instant)</h3>
                 <span id="upi-amount-label">₹5,000</span>
               </div>
+              <p>Payee name shown in your UPI app: <strong>Sri Rama Rice</strong>.</p>
               <div class="copy-line">
-                <span class="mono-val" id="upi-id">manjulajetti@kotak</span>
-                <button type="button" class="btn btn-sm" onclick="copyText('manjulajetti@kotak', 'UPI ID copied')">Copy</button>
+                <span class="mono-val" id="upi-id">Q020175937@ybl</span>
+                <button type="button" class="btn btn-sm" onclick="copyText('Q020175937@ybl', 'UPI ID copied')">Copy</button>
               </div>
               <div class="actions-row">
-                <a class="btn btn-sm" id="upi-pay-link" href="upi://pay?pa=manjulajetti@kotak&pn=Hrushikesh%20Jetti&am=5000&cu=INR&tn=Hypernova%20Rust%20Kit">Open UPI app</a>
+                <a class="btn btn-sm" id="upi-pay-link" href="upi://pay?pa=Q020175937@ybl&pn=Sri%20Rama%20Rice&am=5000&cu=INR&tn=Hypernova%20Rust%20Kit">Open UPI app</a>
               </div>
             </div>
 
@@ -686,14 +703,28 @@
           </div>
 
           <div class="qr-panel">
-            <div class="qr-frame">
-              <img src="usdc-qr.png" alt="QR code for EVM USDC receiving address 0x8ccf26268c47747201487a00f2399f4652220881" width="196" height="196" />
+            <div class="qr-item">
+              <div class="qr-frame">
+                <img src="upi-qr.png" alt="Merchant UPI QR code for Q020175937@ybl (Sri Rama Rice)" width="196" height="196" />
+              </div>
+              <p class="qr-caption">
+                <strong>Merchant UPI</strong> (India)<br/>
+                Payee: <strong>Sri Rama Rice</strong><br/>
+                <code>Q020175937@ybl</code>
+              </p>
             </div>
-            <p class="qr-caption">
-              <strong>Scan for EVM USDC</strong> (Base, Arbitrum, Optimism, Ethereum, BNB). Verify the address starts with <code>0x8ccf</code> and ends with <code>0881</code> before sending.
-            </p>
-            <p class="qr-caption">
-              Every bundle includes a clean commercial single-user license (<code style="font-family:var(--mono);font-size:0.78rem;color:var(--ink);">LICENSE-COMMERCIAL.txt</code>). No resale or redistribution.
+            <div class="qr-item">
+              <div class="qr-frame">
+                <img src="usdc-qr.png" alt="QR code for EVM USDC receiving address 0x8ccf26268c47747201487a00f2399f4652220881" width="196" height="196" />
+              </div>
+              <p class="qr-caption">
+                <strong>EVM USDC</strong> (Global)<br/>
+                Base · Arb · OP · ETH · BNB<br/>
+                <code>0x8ccf…0881</code>
+              </p>
+            </div>
+            <p class="qr-note">
+              Every bundle includes a commercial single-user license (<code style="font-family:var(--mono);font-size:0.76rem;color:var(--ink);">LICENSE-COMMERCIAL.txt</code>). No resale or redistribution.
             </p>
           </div>
         </div>
@@ -776,7 +807,7 @@
       document.getElementById("upi-amount-label").textContent = "₹" + k.inr.toLocaleString("en-IN");
       document.getElementById("usdc-amount-label").textContent = k.usd + " USDC";
       document.getElementById("upi-pay-link").href =
-        "upi://pay?pa=manjulajetti@kotak&pn=" + encodeURIComponent("Hrushikesh Jetti") +
+        "upi://pay?pa=Q020175937@ybl&pn=" + encodeURIComponent("Sri Rama Rice") +
         "&am=" + k.inr + "&cu=INR&tn=" + encodeURIComponent(k.note);
 
       const dodoBtn = document.getElementById("dodo-pay-btn");
