@@ -293,6 +293,18 @@
       font-size: 0.78rem;
       font-family: var(--mono);
     }
+    .link-btn {
+      background: none;
+      border: 0;
+      padding: 4px 0 0;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .link-btn:hover { color: var(--accent); }
 
     /* Bundle note row */
     .bundle-row {
@@ -538,7 +550,8 @@
           <div class="kit-buy">
             <div class="price-usd">$49</div>
             <div class="price-inr">₹4,200 via UPI</div>
-            <button type="button" class="btn btn-primary" onclick="selectKit('hypernova')">Select kit</button>
+            <a class="btn btn-primary" href="https://checkout.dodopayments.com/buy/pdt_0NupfBWkPpNubEPUO1odZ?singlePage=true" target="_blank" rel="noopener">Buy — $49</a>
+            <button type="button" class="link-btn" onclick="selectKit('hypernova')">UPI / USDC</button>
           </div>
         </li>
 
@@ -568,7 +581,8 @@
           <div class="kit-buy">
             <div class="price-usd">$39</div>
             <div class="price-inr">₹3,300 via UPI</div>
-            <button type="button" class="btn" onclick="selectKit('lighter')">Select kit</button>
+            <a class="btn" href="https://checkout.dodopayments.com/buy/pdt_0NupfBb4e7YFHONfPN0sy?singlePage=true" target="_blank" rel="noopener">Buy — $39</a>
+            <button type="button" class="link-btn" onclick="selectKit('lighter')">UPI / USDC</button>
           </div>
         </li>
 
@@ -598,7 +612,8 @@
           <div class="kit-buy">
             <div class="price-usd">$49</div>
             <div class="price-inr">₹4,200 via UPI</div>
-            <button type="button" class="btn" onclick="selectKit('solsight')">Select kit</button>
+            <a class="btn" href="https://checkout.dodopayments.com/buy/pdt_0NupfBeiUwengI7xVom5Y?singlePage=true" target="_blank" rel="noopener">Buy — $49</a>
+            <button type="button" class="link-btn" onclick="selectKit('solsight')">UPI / USDC</button>
           </div>
         </li>
 
@@ -618,7 +633,8 @@
           <div class="kit-buy">
             <div class="price-usd">$99</div>
             <div class="price-inr">₹8,400 via UPI</div>
-            <button type="button" class="btn" onclick="selectKit('bundle')">Select bundle</button>
+            <a class="btn" href="https://checkout.dodopayments.com/buy/pdt_0NupfBiZFuhfYXSv36oVe?singlePage=true" target="_blank" rel="noopener">Buy bundle — $99</a>
+            <button type="button" class="link-btn" onclick="selectKit('bundle')">UPI / USDC</button>
           </div>
         </li>
       </ul>
@@ -628,7 +644,7 @@
           <div>
             <h2 id="checkout-heading">Direct checkout</h2>
             <p class="selected-summary" id="selected-summary">
-              Selected: <strong>Hypernova Rust Execution Kit</strong> — <strong>$49</strong> USD (<strong>₹4,200</strong> INR). After payment, email or DM your tx hash / screenshot for immediate ZIP delivery.
+              Selected: <strong>Hypernova Rust Execution Kit</strong> — <strong>$49</strong> USD (<strong>₹4,200</strong> INR). Dodo Payments delivers ZIPs automatically; for direct UPI/USDC, send your tx hash to <a href="mailto:hrushikeshjetti13@gmail.com">hrushikeshjetti13@gmail.com</a>.
             </p>
 
             <div class="rail">
@@ -662,11 +678,9 @@
                 <h3>Card / Apple Pay / Google Pay (Dodo Payments)</h3>
                 <span>Instant auto-delivery</span>
               </div>
-              <p id="dodo-note">Automated checkout via Dodo Payments (verified merchant). Presigned ZIP download links are emailed immediately after payment.</p>
+              <p id="dodo-note">One-click checkout via Dodo Payments (tax inclusive). Presigned ZIP download links are emailed immediately after payment.</p>
               <div class="actions-row">
-                <a class="btn btn-primary" id="dodo-pay-btn" href="#" target="_blank" rel="noopener" style="display:none;">Pay by Card (Dodo)</a>
-                <a class="btn" id="order-email-btn" href="mailto:hrushikeshjetti13@gmail.com?subject=Order%3A%20Hypernova%20Rust%20Execution%20Kit%20(%2449)&body=Hi%20Hrushikesh%2C%0A%0AI'd%20like%20to%20purchase%20Hypernova%20Rust%20Execution%20Kit%20(%2449).%0APayment%20method%3A%20%5BUPI%20%2F%20USDC%20%2F%20Dodo%20Card%20Link%5D%0ATx%20hash%20or%20reference%20(if%20paid)%3A%20%0A%0AThanks!">Email to confirm / get ZIP</a>
-                <a class="btn" href="https://x.com/OnlyBugs05" target="_blank" rel="noopener">DM @OnlyBugs05</a>
+                <a class="btn btn-primary" id="dodo-pay-btn" href="https://checkout.dodopayments.com/buy/pdt_0NupfBWkPpNubEPUO1odZ?singlePage=true" target="_blank" rel="noopener">Pay $49 via Dodo</a>
               </div>
             </div>
           </div>
@@ -751,18 +765,13 @@
       document.querySelectorAll(".kit-row").forEach((row) => {
         const active = row.dataset.kit === id;
         row.classList.toggle("is-selected", active);
-        const btn = row.querySelector("button.btn");
-        if (btn) {
-          btn.classList.toggle("btn-primary", active);
-          btn.textContent = active ? "Selected" : (row.dataset.kit === "bundle" ? "Select bundle" : "Select kit");
-        }
       });
 
       const summary = document.getElementById("selected-summary");
       summary.innerHTML =
         "Selected: <strong>" + k.name + "</strong> — <strong>$" + k.usd +
         "</strong> USD (<strong>₹" + k.inr.toLocaleString("en-IN") +
-        "</strong> INR). After payment, email or DM your tx hash / screenshot for immediate ZIP delivery.";
+        "</strong> INR). Dodo Payments delivers ZIPs automatically; for direct UPI/USDC, send your tx hash to <a href=\"mailto:hrushikeshjetti13@gmail.com\">hrushikeshjetti13@gmail.com</a>.";
 
       document.getElementById("upi-amount-label").textContent = "₹" + k.inr.toLocaleString("en-IN");
       document.getElementById("usdc-amount-label").textContent = k.usd + " USDC";
@@ -770,25 +779,10 @@
         "upi://pay?pa=manjulajetti@kotak&pn=" + encodeURIComponent("Hrushikesh Jetti") +
         "&am=" + k.inr + "&cu=INR&tn=" + encodeURIComponent(k.note);
 
-      const subj = encodeURIComponent("Order: " + k.name + " ($" + k.usd + ")");
-      const body = encodeURIComponent(
-        "Hi Hrushikesh,\n\nI'd like to purchase " + k.name + " ($" + k.usd + " / ₹" +
-        k.inr.toLocaleString("en-IN") + ").\nPayment method: [UPI / USDC / Dodo Card Link]\n" +
-        "Tx hash or reference (if paid): \n\nThanks!"
-      );
-      document.getElementById("order-email-btn").href =
-        "mailto:hrushikeshjetti13@gmail.com?subject=" + subj + "&body=" + body;
-
       const dodoBtn = document.getElementById("dodo-pay-btn");
-      if (dodoBtn) {
-        if (k.dodoUrl) {
-          dodoBtn.href = k.dodoUrl;
-          dodoBtn.textContent = "Pay $" + k.usd + " by Card (Dodo)";
-          dodoBtn.style.display = "inline-flex";
-          document.getElementById("dodo-note").textContent = "Automated checkout via Dodo Payments (verified merchant). Presigned ZIP download links are emailed immediately after payment.";
-        } else {
-          dodoBtn.style.display = "none";
-        }
+      if (dodoBtn && k.dodoUrl) {
+        dodoBtn.href = k.dodoUrl;
+        dodoBtn.textContent = "Pay $" + k.usd + " via Dodo";
       }
       document.getElementById("checkout").scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -818,14 +812,6 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
     }
-    if (KITS.hypernova.dodoUrl) {
-    const _init = document.getElementById("dodo-pay-btn");
-    if (_init) {
-      _init.href = KITS.hypernova.dodoUrl;
-      _init.textContent = "Pay $" + KITS.hypernova.usd + " by Card (Dodo)";
-      _init.style.display = "inline-flex";
-    }
-  }
-  </script>
+    </script>
 </body>
 </html>
