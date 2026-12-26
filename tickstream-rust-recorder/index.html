@@ -27,7 +27,8 @@
       <a class="wordmark" href="/">Hrushikesh Jetti <span>/ software kits</span></a>
       <nav aria-label="Primary">
         <a href="/#catalog">Catalog</a>
-        <a href="/all-access-bundle/">Bundle ($99)</a>
+        <a href="/all-access-bundle/">Bundle (₹3,000 / $35)</a>
+        <a href="#checkout">Buy</a>
         <a href="https://onlybugs05.xyz/">Writing</a>
         <a href="https://github.com/onlybugs05" target="_blank" rel="noopener">GitHub</a>
         <a href="https://x.com/OnlyBugs05" target="_blank" rel="noopener">@OnlyBugs05</a>
@@ -39,8 +40,9 @@
         <h1>tickstream — Hyperliquid + Binance Recorder in Rust.</h1>
         <p>Single-binary pure-Rust market-data recorder that connects to <strong>Hyperliquid</strong> and <strong>Binance USD-M Futures</strong> WebSockets simultaneously, normalizes every event into one 11-column schema, detects sequence gaps, auto-reconnects, rotates files, and writes <strong>CSV, JSONL, or Snappy Parquet</strong>.</p>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;">
-          <a class="btn btn-primary" href="https://checkout.dodopayments.com/buy/pdt_0NutnDLcUwgWbKC4cVFVM?singlePage=true" target="_blank" rel="noopener">Buy standalone — $59</a>
-          <a class="btn" href="https://checkout.dodopayments.com/buy/pdt_0NupfBiZFuhfYXSv36oVe?singlePage=true" target="_blank" rel="noopener">All 6 Kits Bundle — $99 (save $146)</a>
+          <a class="btn btn-primary" href="#checkout">Buy direct — ₹1,500 UPI / $19 USDC</a>
+          <a class="btn" href="/all-access-bundle/#checkout">All 6 Kits Bundle — ₹3,000 / $35 USDC</a>
+          <a class="btn" href="https://checkout.dodopayments.com/buy/pdt_0NutnDLcUwgWbKC4cVFVM?singlePage=true" target="_blank" rel="noopener">Card — $59 (Dodo)</a>
         </div>
       </section>
       <div class="section-head"><h2>Verified Live Recording Sample</h2><span>BTC · ETH · HYPE</span></div>
@@ -59,7 +61,34 @@ HYPE  HL=68.6535     BN=68.6500     basis=+0.51 bps  funding(HL=+0.000013, BN=+0
         <li><code>samples/</code> — real live CSV, JSONL, and Snappy Parquet recordings + Python <code>analyze.py</code></li>
         <li><code>systemd/tickstream.service</code> — 24/7 VPS unit with graceful <code>SIGINT</code> flush &amp; Parquet footer finalization</li>
       </ul>
-      <p style="margin-top:24px;color:var(--muted);">Direct UPI (<code>Q020175937@ybl</code>, ₹5,000) or USDC on Base/Arbitrum/Ethereum/Solana available on the <a href="/#checkout">main checkout page</a>.</p>
+      <section class="checkout" id="checkout" aria-labelledby="checkout-heading">
+        <div class="checkout-grid">
+          <div>
+            <h2 id="checkout-heading">Direct checkout — tickstream (through Dec 28)</h2>
+            <p class="selected-summary" id="selected-summary">
+              Selected: <strong>tickstream — Hyperliquid + Binance Recorder (Rust)</strong> — <strong>₹1,500</strong> UPI or <strong>$19</strong> USDC (regular card price via Dodo: $59). Or grab <strong>all 6 kits</strong> for <a href="/all-access-bundle/#checkout"><strong>₹3,000 UPI / $35 USDC</strong></a>. After paying, email your UTR or tx hash to <a href="mailto:hrushikeshjetti13@gmail.com?subject=Direct%20Order%3A%20tickstream%20Recorder">hrushikeshjetti13@gmail.com</a>.
+            </p>
+            <div class="rail">
+              <div class="rail-head"><h3>Merchant UPI (India instant)</h3><span>₹1,500 (was ₹5,000)</span></div>
+              <p>Payee: <strong>Sri Rama Rice</strong> · <code>Q020175937@ybl</code></p>
+              <div class="actions-row">
+                <a class="btn btn-sm btn-primary" href="upi://pay?pa=Q020175937@ybl&amp;pn=Sri%20Rama%20Rice&amp;am=1500&amp;cu=INR&amp;tn=tickstream%20Recorder">Open UPI app — ₹1,500</a>
+                <a class="btn btn-sm" href="upi://pay?pa=Q020175937@ybl&amp;pn=Sri%20Rama%20Rice&amp;am=3000&amp;cu=INR&amp;tn=All-Access%20Bundle%20(6%20Kits)">All 6 Kits — ₹3,000</a>
+              </div>
+            </div>
+            <div class="rail">
+              <div class="rail-head"><h3>USDC (EVM &amp; Solana)</h3><span>19 USDC (was $59)</span></div>
+              <p>EVM (Base / Arb / OP / ETH / Poly / BSC): <code>0x1FbeE5Eaa3e8723A4A6982ad7b734b7F49c40ab3</code></p>
+              <p>Solana (SPL USDC): <code>7Ke37JzmsUz1WSoQSHUVFhbojoEW38jXd3ZoDFeZcfmG</code></p>
+            </div>
+          </div>
+          <div class="qr-panel">
+            <div class="qr-item"><div class="qr-frame"><img src="/upi-qr.png" alt="Merchant UPI QR Q020175937@ybl" width="196" height="196" loading="lazy" /></div><p class="qr-caption"><strong>Merchant UPI</strong><br/><code>Q020175937@ybl</code></p></div>
+            <div class="qr-item"><div class="qr-frame"><img src="/evm-usdc-qr.png" alt="EVM USDC QR" width="196" height="196" loading="lazy" /></div><p class="qr-caption"><strong>EVM USDC</strong><br/><code>0x1Fbe…0ab3</code></p></div>
+            <div class="qr-item"><div class="qr-frame"><img src="/sol-usdc-qr.png" alt="Solana USDC QR" width="196" height="196" loading="lazy" /></div><p class="qr-caption"><strong>Solana USDC</strong><br/><code>7Ke37J…cfmG</code></p></div>
+          </div>
+        </div>
+      </section>
     </main>
     <footer><div>© 2026 Hrushikesh Jetti (<a href="https://onlybugs05.xyz/">onlybugs05.xyz</a>)</div></footer>
   </div>

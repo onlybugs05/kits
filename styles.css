@@ -611,3 +611,44 @@ footer {
   .qr-panel { grid-template-columns: 1fr; }
   .note { grid-template-columns: 1fr; gap: 10px; }
 }
+
+/* Year-end direct pricing strip */
+.promo-bar {
+  margin: 0 0 28px;
+  padding: 16px 20px;
+  background: var(--paper-alt);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+}
+.promo-bar-copy {
+  font-size: 0.93rem;
+  color: var(--ink);
+  max-width: 64ch;
+}
+.promo-bar-copy strong { color: var(--accent); }
+.promo-bar-meta {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+.price-strike {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--muted);
+  text-decoration: line-through;
+  margin-right: 6px;
+}
+.price-sub {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin: 2px 0 8px;
+}

@@ -32,7 +32,7 @@
       <a class="wordmark" href="/">Hrushikesh Jetti <span>/ software kits</span></a>
       <nav aria-label="Primary">
         <a href="/#catalog">Catalog</a>
-        <a href="/all-access-bundle/">Bundle ($99)</a>
+        <a href="/all-access-bundle/">Bundle (₹3,000 / $35)</a>
         <a href="#checkout">Buy</a>
         <a href="https://onlybugs05.xyz/">Writing</a>
         <a href="https://github.com/onlybugs05" target="_blank" rel="noopener">GitHub</a>
@@ -61,10 +61,10 @@
           </div>
         </div>
         <aside class="buy-card" aria-label="Purchase options">
-          <div class="price-usd">$29</div>
-          <div class="price-meta">₹2,500 via India UPI · 29 USDC</div>
-          <a class="btn btn-primary" href="https://checkout.dodopayments.com/buy/pdt_0NuqUlHm2UeynHiGFqZKQ?singlePage=true" target="_blank" rel="noopener">Buy now — $29</a>
-          <a class="btn" href="#checkout">Pay via UPI or USDC</a>
+          <div class="price-usd"><span class="price-strike">$29</span>$9</div>
+          <div class="price-meta">₹800 UPI · 9 USDC (through Dec 28)</div>
+          <a class="btn btn-primary" href="#checkout">Pay ₹800 UPI / $9 USDC</a>
+          <a class="btn" href="https://checkout.dodopayments.com/buy/pdt_0NuqUlHm2UeynHiGFqZKQ?singlePage=true" target="_blank" rel="noopener">Card — $29 (Dodo auto-ZIP)</a>
           <ul class="buy-card-facts">
             <li><strong>Delivery:</strong> Instant ZIP (Dodo)</li>
             <li><strong>Verified:</strong> 6/6 cargo test passing</li>
@@ -97,8 +97,8 @@
 
       <div class="upsell-strip">
         <div>
-          <strong>Get all 5 kits for $99 (save $87)</strong>
-          <p>The All-Access Bundle includes SolTerm Rust TUI plus every other kit and the Catalyst-X Crypto News NLP Alert Kit free.</p>
+          <strong>Get all 6 kits for ₹3,000 UPI / $35 USDC (through Dec 28)</strong>
+          <p>Direct year-end pricing ($245 value; regular card checkout: $99). The All-Access Bundle includes SolTerm Rust TUI plus tickstream and every other kit and the Catalyst-X Crypto News NLP Alert Kit free.</p>
         </div>
         <a class="btn" href="/all-access-bundle/">See bundle →</a>
       </div>
@@ -117,13 +117,13 @@
           <div>
             <h2 id="checkout-heading">Direct checkout</h2>
             <p class="selected-summary" id="selected-summary">
-              Selected: <strong>SolTerm — Rust + Solana Terminal (TUI & CLI)</strong> — <strong>$29</strong> USD (<strong>₹2,500</strong> INR). Dodo Payments delivers ZIPs automatically; for direct UPI/USDC, send your tx hash to <a href="mailto:hrushikeshjetti13@gmail.com">hrushikeshjetti13@gmail.com</a>.
+              Selected: <strong>SolTerm — Rust + Solana Terminal (TUI & CLI)</strong> — <strong>₹800</strong> UPI or <strong>$9</strong> USDC (year-end direct price, through Dec 28; regular card checkout via Dodo is $29). After paying UPI/USDC, send your UTR or tx hash via <a id="confirm-email-link" href="mailto:hrushikeshjetti13@gmail.com?subject=Direct%20Order%3A%20SolTerm%20Rust%20TUI&body=Hi%20Hrushikesh%2C%0A%0AI%20paid%20for%20SolTerm%20Rust%20TUI%20(Rs.800%20UPI%20or%20%249%20USDC).%0A%0AUTR%20%2F%20Tx%20Hash%3A%20%0A">email</a> to receive your ZIP link quickly.
             </p>
 
             <div class="rail">
               <div class="rail-head">
                 <h3>Merchant UPI (India instant)</h3>
-                <span id="upi-amount-label">₹2,500</span>
+                <span id="upi-amount-label">₹800 (was ₹800 (year-end direct price through Dec 28))</span>
               </div>
               <p>Payee name shown in your UPI app: <strong>Sri Rama Rice</strong>.</p>
               <div class="copy-line">
@@ -131,14 +131,14 @@
                 <button type="button" class="btn btn-sm" onclick="copyText('Q020175937@ybl', 'UPI ID copied')">Copy</button>
               </div>
               <div class="actions-row">
-                <a class="btn btn-sm" id="upi-pay-link" href="upi://pay?pa=Q020175937@ybl&amp;pn=Sri%20Rama%20Rice&amp;am=2500&amp;cu=INR&amp;tn=SolTerm%20Rust%20TUI">Open UPI app</a>
+                <a class="btn btn-sm btn-primary" id="upi-pay-link" href="upi://pay?pa=Q020175937@ybl&amp;pn=Sri%20Rama%20Rice&amp;am=800&amp;cu=INR&amp;tn=SolTerm%20Rust%20TUI">Open UPI app — ₹800</a>
               </div>
             </div>
 
             <div class="rail">
               <div class="rail-head">
                 <h3>USDC (EVM networks)</h3>
-                <span id="usdc-amount-label">29 USDC</span>
+                <span id="usdc-amount-label">9 USDC (was $29)</span>
               </div>
               <p>Supported: <strong>Base, Arbitrum, Optimism, Ethereum, Polygon, BSC</strong>.</p>
               <div class="copy-line">
@@ -150,7 +150,7 @@
             <div class="rail">
               <div class="rail-head">
                 <h3>USDC (Solana)</h3>
-                <span id="sol-usdc-amount-label">29 USDC</span>
+                <span id="sol-usdc-amount-label">9 USDC (was $29)</span>
               </div>
               <p>Native SPL USDC on <strong>Solana mainnet</strong>.</p>
               <div class="copy-line">
@@ -166,7 +166,7 @@
               </div>
               <p>One-click checkout via Dodo Payments (tax inclusive). Presigned ZIP download links are emailed immediately after payment.</p>
               <div class="actions-row">
-                <a class="btn btn-primary" id="dodo-pay-btn" href="https://checkout.dodopayments.com/buy/pdt_0NuqUlHm2UeynHiGFqZKQ?singlePage=true" target="_blank" rel="noopener">Pay $29 via Dodo</a>
+                <a class="btn" id="dodo-pay-btn" href="https://checkout.dodopayments.com/buy/pdt_0NuqUlHm2UeynHiGFqZKQ?singlePage=true" target="_blank" rel="noopener">Pay $29 by card (Dodo auto-ZIP)</a>
               </div>
             </div>
           </div>
