@@ -1,0 +1,20 @@
+# kits.onlybugs05.xyz — Engineering Source Kits
+
+> Source-available Rust, Python, and Solana Mobile starter kits built by Hrushikesh Jetti (@onlybugs05), Emergent Ventures grantee (sol-fastlane-rs) and Anchor v2 contributor. All archives are secret-free, tested from clean ZIPs (42/42 unit tests passing + backend TypeScript clean), and ship with honest disclosures (zero fake ROI claims).
+
+## Catalog
+
+- [All Kits & Direct Checkout](https://kits.onlybugs05.xyz/): Full catalog, comparison table, FAQ, and checkout via Dodo Payments (card/Apple Pay/Google Pay), USDC (EVM/Solana), or merchant UPI (India).
+- [Hypernova Rust Execution Kit ($59 / ₹5,000)](https://kits.onlybugs05.xyz/hypernova-rust-execution-kit/): Async Rust/Tokio perpetuals execution engine with WebSocket account streaming, fee-aware dual-floor risk sizing, Node.js monitoring dashboard, and punitive adversarial backtest harness (`26/26 cargo test` passing, 43 files).
+- [Lighter Zero-Fee Bot Kit ($39 / ₹3,300)](https://kits.onlybugs05.xyz/lighter-zero-fee-bot-kit/): Python dual-engine starter built on the official `lighter-sdk` streaming Hyperliquid and Lighter L2 orderbooks with dry-run mode on by default (`5/5 pytest` passing, 14 files).
+- [SolSight RWA Mobile Kit ($59 / ₹5,000)](https://kits.onlybugs05.xyz/solsight-rwa-mobile-kit/): Expo React Native Solana Mobile Wallet Adapter (MWA) Android app + TypeScript Express proxy for CoinGecko RWA, Jupiter swaps, and Seeker Genesis Token SIWS auth (`tsc --noEmit` ok, 387 files).
+- [SolTerm — Rust + Solana Terminal TUI & CLI ($29 / ₹2,500)](https://kits.onlybugs05.xyz/solterm-rust-solana-tui/): Pure-Rust keyboard-first Solana developer terminal and `--json` CLI needing zero `solana-cli` installed. Includes offline Ed25519 curve check & PDA deriver (`6/6 cargo test` passing, MIT, 13 files).
+- [All-Access Bundle — 5 Kits + Catalyst-X Bonus ($99 / ₹8,400)](https://kits.onlybugs05.xyz/all-access-bundle/): All 4 paid kits plus Catalyst-X Crypto News NLP Alert Kit (`5/5 unittest` passing) free. Save $87 vs buying individually.
+
+## Free Proof & Technical Writing
+
+- [Adversarial Backtest Post-Mortem](https://onlybugs05.xyz/posts/adversarial-backtest-rust-perp-bot/): 19 contiguous days, 191,520 Hyperliquid 1m L2 book rows explaining why a 75% WR live streak failed at -0.57R/trade.
+- [SolTerm Architecture Write-Up](https://onlybugs05.xyz/posts/solterm-rust-solana-tui-cli/): Pure-Rust Solana TUI & `--json` CLI internals.
+- [MIT Adversarial Backtest Repo](https://github.com/onlybugs05/perp-bot-adversarial-backtest)
+- [Main Site](https://onlybugs05.xyz/)
+- Contact: hrushikeshjetti13@gmail.com | https://x.com/OnlyBugs05

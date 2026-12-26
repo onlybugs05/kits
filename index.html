@@ -3,549 +3,37 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Hrushikesh Jetti — Engineering Source Kits</title>
-  <meta name="description" content="Source-available Rust, Python, and Solana Mobile starter kits with verified passing test suites. Direct USDC, UPI, and Dodo Payments." />
+  <title>Engineering Source Kits — Rust Trading Bots, Solana TUI &amp; Mobile | onlybugs05</title>
+  <meta name="description" content="Source-available Rust, Python, and Solana Mobile starter kits with 42/42 passing unit tests and honest adversarial backtest reports. Instant ZIP via Dodo Payments, USDC, or UPI." />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="canonical" href="https://kits.onlybugs05.xyz/" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="onlybugs05 Engineering Source Kits" />
   <meta property="og:url" content="https://kits.onlybugs05.xyz/" />
-  <meta property="og:title" content="Source-available Rust, Python &amp; Solana Mobile kits" />
-  <meta property="og:description" content="Tested starter plumbing with honest adversarial backtest reports. $29–$59 individual or $99 All-Access bundle (5 kits, save $87). Card (Dodo), USDC (Base/Arb/ETH/Solana), or instant UPI." />
+  <meta property="og:title" content="Engineering Source Kits — Rust Trading Bots, Solana TUI &amp; Mobile | onlybugs05" />
+  <meta property="og:description" content="Source-available Rust, Python, and Solana Mobile starter kits with 42/42 passing unit tests and honest adversarial backtest reports. Instant ZIP via Dodo Payments, USDC, or UPI." />
   <meta property="og:image" content="https://kits.onlybugs05.xyz/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@OnlyBugs05" />
-  <meta name="twitter:title" content="Source-available Rust, Python &amp; Solana Mobile kits" />
-  <meta name="twitter:description" content="Tested starter plumbing with honest adversarial backtest reports. Zero fake ROI curves. Instant ZIP delivery." />
+  <meta name="twitter:title" content="Engineering Source Kits — Rust Trading Bots, Solana TUI &amp; Mobile | onlybugs05" />
+  <meta name="twitter:description" content="Source-available Rust, Python, and Solana Mobile starter kits with 42/42 passing unit tests and honest adversarial backtest reports. Instant ZIP via Dodo Payments, USDC, or UPI." />
   <meta name="twitter:image" content="https://kits.onlybugs05.xyz/og-image.png" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "OfferCatalog",
-    "name": "Hrushikesh Jetti — Engineering Source Kits",
-    "url": "https://kits.onlybugs05.xyz/",
-    "itemListElement": [
-      { "@type": "Offer", "price": "59.00", "priceCurrency": "USD", "itemOffered": { "@type": "SoftwareApplication", "name": "Hypernova Rust Execution Kit", "applicationCategory": "DeveloperApplication" } },
-      { "@type": "Offer", "price": "39.00", "priceCurrency": "USD", "itemOffered": { "@type": "SoftwareApplication", "name": "Lighter Zero-Fee Bot Kit", "applicationCategory": "DeveloperApplication" } },
-      { "@type": "Offer", "price": "59.00", "priceCurrency": "USD", "itemOffered": { "@type": "SoftwareApplication", "name": "SolSight RWA Mobile Kit", "applicationCategory": "DeveloperApplication" } },
-      { "@type": "Offer", "price": "29.00", "priceCurrency": "USD", "itemOffered": { "@type": "SoftwareApplication", "name": "SolTerm — Rust + Solana Terminal (TUI & CLI)", "applicationCategory": "DeveloperApplication" } },
-      { "@type": "Offer", "price": "99.00", "priceCurrency": "USD", "itemOffered": { "@type": "Product", "name": "All-Access Bundle (5 Kits) + Catalyst-X Bonus" } }
-    ]
-  }
-  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --paper: #f7f6f2;
-      --paper-alt: #efece4;
-      --rule: #d6d1c6;
-      --rule-strong: #1a1916;
-      --ink: #1a1916;
-      --muted: #56534b;
-      --accent: #9a3412;
-      --accent-hover: #7c2d12;
-      --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
-      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-
-    ::selection { background: #9a3412; color: #f7f6f2; }
-
-    html {
-      scroll-behavior: smooth;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    body {
-      margin: 0;
-      padding: 0 24px 96px;
-      line-height: 1.55;
-      font-size: 15.5px;
-    }
-
-    a {
-      color: var(--ink);
-      text-underline-offset: 3px;
-      text-decoration-thickness: 1px;
-      text-decoration-color: var(--rule);
-      transition: text-decoration-color 0.15s ease, color 0.15s ease;
-    }
-    a:hover { color: var(--accent); text-decoration-color: var(--accent); }
-
-    :focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-      border-radius: 2px;
-    }
-
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    /* Header */
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 16px;
-      padding: 28px 0 18px;
-      border-bottom: 1.5px solid var(--rule-strong);
-      flex-wrap: wrap;
-    }
-    .wordmark {
-      font-weight: 700;
-      font-size: 0.95rem;
-      letter-spacing: -0.01em;
-      text-decoration: none;
-    }
-    .wordmark span {
-      font-weight: 400;
-      color: var(--muted);
-    }
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 18px;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-    nav a { text-decoration: none; color: var(--muted); }
-    nav a:hover { color: var(--ink); }
-
-    /* Intro */
-    .intro {
-      padding: 56px 0 44px;
-      max-width: 680px;
-    }
-    .intro h1 {
-      font-family: var(--serif);
-      font-weight: 500;
-      font-size: clamp(1.95rem, 4.1vw, 2.85rem);
-      line-height: 1.14;
-      letter-spacing: -0.025em;
-      margin: 0 0 20px;
-      text-wrap: balance;
-    }
-    .intro p {
-      margin: 0 0 16px;
-      color: var(--muted);
-      font-size: 1.03rem;
-      max-width: 62ch;
-    }
-    .intro p strong { color: var(--ink); font-weight: 600; }
-    .meta-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 20px;
-      margin-top: 24px;
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    /* Section headings */
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1.5px solid var(--rule-strong);
-      margin-top: 40px;
-    }
-    .section-head h2 {
-      margin: 0;
-      font-size: 0.92rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-    .section-head span {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    /* Catalog Rows */
-    .catalog { list-style: none; margin: 0; padding: 0; }
-    .kit-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 170px;
-      gap: 24px 32px;
-      padding: 28px 16px;
-      border-bottom: 1px solid var(--rule);
-      transition: background-color 0.15s ease;
-    }
-    .kit-row.is-selected {
-      background: var(--paper-alt);
-      border-bottom-color: var(--ink);
-    }
-    .kit-title-row {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 6px;
-    }
-    .kit-row h3 {
-      margin: 0;
-      font-family: var(--serif);
-      font-weight: 600;
-      font-size: 1.38rem;
-      letter-spacing: -0.015em;
-      line-height: 1.25;
-    }
-    .kit-stack {
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      color: var(--accent);
-      font-weight: 500;
-    }
-    .kit-desc {
-      margin: 0 0 12px;
-      color: var(--muted);
-      max-width: 60ch;
-      font-size: 0.96rem;
-    }
-    .kit-proof {
-      margin: 0;
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--ink);
-    }
-    .kit-proof .sep { color: var(--rule); margin: 0 8px; }
-
-    details.spec {
-      margin-top: 12px;
-    }
-    details.spec summary {
-      cursor: pointer;
-      font-size: 0.84rem;
-      color: var(--muted);
-      font-weight: 500;
-      width: fit-content;
-      list-style: none;
-    }
-    details.spec summary::-webkit-details-marker { display: none; }
-    details.spec summary::before {
-      content: "+ ";
-      font-family: var(--mono);
-      color: var(--accent);
-    }
-    details.spec[open] summary::before { content: "− "; }
-    details.spec summary:hover { color: var(--ink); }
-    .spec-body {
-      margin-top: 10px;
-      padding: 12px 14px;
-      background: var(--paper-alt);
-      font-size: 0.85rem;
-      color: var(--ink);
-    }
-    .kit-row.is-selected .spec-body {
-      background: var(--paper);
-    }
-    .spec-body ul {
-      margin: 0;
-      padding-left: 18px;
-      display: grid;
-      gap: 4px;
-    }
-    .spec-body code {
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      color: var(--accent);
-    }
-
-    .kit-buy {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      justify-content: flex-start;
-      gap: 4px;
-      text-align: right;
-    }
-    .price-usd {
-      font-family: var(--mono);
-      font-size: 1.6rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.1;
-    }
-    .price-inr {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-      margin-bottom: 10px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      font-family: var(--sans);
-      font-size: 0.87rem;
-      font-weight: 600;
-      padding: 9px 15px;
-      border-radius: 4px;
-      border: 1px solid var(--ink);
-      background: transparent;
-      color: var(--ink);
-      text-decoration: none;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
-    }
-    .btn:hover { background: var(--ink); color: var(--paper); }
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #f7f6f2;
-    }
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-      color: #f7f6f2;
-    }
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 0.78rem;
-      font-family: var(--mono);
-    }
-    .link-btn {
-      background: none;
-      border: 0;
-      padding: 4px 0 0;
-      font-family: var(--mono);
-      font-size: 0.74rem;
-      color: var(--muted);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      cursor: pointer;
-    }
-    .link-btn:hover { color: var(--accent); }
-
-    /* Bundle note row */
-    .bundle-row {
-      background: var(--paper-alt);
-      padding: 28px 16px;
-      border-bottom: 1.5px solid var(--rule-strong);
-    }
-
-    /* Checkout Panel */
-    .checkout {
-      margin-top: 56px;
-      background: var(--paper-alt);
-      padding: 32px;
-      border-top: 2px solid var(--ink);
-    }
-    .checkout-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 28px;
-      align-items: start;
-    }
-    .checkout h2 {
-      font-family: var(--serif);
-      font-weight: 500;
-      font-size: 1.55rem;
-      letter-spacing: -0.02em;
-      margin: 0 0 8px;
-    }
-    .selected-summary {
-      font-size: 0.92rem;
-      color: var(--muted);
-      margin: 0 0 22px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--rule);
-    }
-    .selected-summary strong { color: var(--ink); }
-
-    .rail {
-      padding: 16px 0;
-      border-bottom: 1px solid var(--rule);
-    }
-    .rail:last-child { border-bottom: 0; padding-bottom: 0; }
-    .rail-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-      margin-bottom: 6px;
-    }
-    .rail-head h3 {
-      margin: 0;
-      font-size: 0.95rem;
-      font-weight: 700;
-    }
-    .rail-head span {
-      font-family: var(--mono);
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-    .rail p {
-      margin: 0 0 10px;
-      font-size: 0.87rem;
-      color: var(--muted);
-    }
-    .copy-line {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .mono-val {
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      background: var(--paper);
-      border: 1px solid var(--rule);
-      padding: 7px 10px;
-      border-radius: 3px;
-      color: var(--ink);
-      word-break: break-all;
-      flex: 1 1 220px;
-    }
-    .actions-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-    }
-    .qr-panel {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
-      align-items: start;
-      padding-top: 22px;
-      border-top: 1px solid var(--rule);
-    }
-    .qr-item {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 10px;
-    }
-    .qr-frame {
-      background: #ffffff;
-      border: 1px solid var(--rule);
-      padding: 10px;
-      border-radius: 4px;
-      display: inline-block;
-      width: 100%;
-      max-width: 176px;
-    }
-    .qr-frame img {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 1 / 1;
-      image-rendering: pixelated;
-    }
-    .qr-caption {
-      font-size: 0.78rem;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-    .qr-note {
-      grid-column: 1 / -1;
-      font-size: 0.8rem;
-      color: var(--muted);
-      padding-top: 8px;
-      border-top: 1px solid var(--rule);
-    }
-    .qr-caption strong { color: var(--ink); }
-    .warn-text {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    /* Editorial note */
-    .note {
-      margin-top: 56px;
-      padding-top: 24px;
-      border-top: 1px solid var(--rule);
-      display: grid;
-      grid-template-columns: 180px minmax(0, 1fr);
-      gap: 24px;
-    }
-    .note h2 {
-      margin: 2px 0 0;
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-    }
-    .note p {
-      margin: 0 0 12px;
-      font-size: 0.94rem;
-      color: var(--muted);
-      max-width: 65ch;
-    }
-    .note p:last-child { margin-bottom: 0; }
-    .note strong { color: var(--ink); }
-
-    footer {
-      margin-top: 64px;
-      padding-top: 18px;
-      border-top: 1px solid var(--rule);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.83rem;
-      color: var(--muted);
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--ink);
-      color: var(--paper);
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      padding: 9px 16px;
-      border-radius: 4px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.18s ease;
-    }
-    .toast.show { opacity: 1; }
-
-    @media (max-width: 720px) {
-      body { padding: 0 16px 72px; }
-      .intro { padding: 36px 0 28px; }
-      .kit-row { grid-template-columns: 1fr; gap: 16px; padding: 24px 12px; }
-      .bundle-row { padding: 24px 12px; }
-      .kit-buy { align-items: flex-start; text-align: left; }
-      .price-inr { margin-bottom: 8px; }
-      .checkout { padding: 22px 16px; }
-      .checkout-grid { grid-template-columns: 1fr; gap: 24px; }
-      .qr-panel { grid-template-columns: 1fr; }
-      .note { grid-template-columns: 1fr; gap: 10px; }
-    }
-  </style>
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "onlybugs05 Engineering Source Kits", "url": "https://kits.onlybugs05.xyz/", "description": "Source-available Rust trading bot, Python lighter-sdk, Solana Mobile Wallet Adapter, and pure-Rust Solana TUI starter kits."}, {"@type": "Person", "name": "Hrushikesh Jetti", "alternateName": "onlybugs05", "url": "https://onlybugs05.xyz/", "sameAs": ["https://kits.onlybugs05.xyz/", "https://github.com/onlybugs05", "https://x.com/OnlyBugs05", "https://dev.to/onlybugs05"]}, {"@type": "OfferCatalog", "name": "Hrushikesh Jetti — Engineering Source Kits", "url": "https://kits.onlybugs05.xyz/", "itemListElement": [{"@type": "SoftwareApplication", "name": "Hypernova Rust Execution Kit", "description": "Source-available Rust + Tokio perpetuals execution engine with WebSocket account streaming, fee-aware dual-floor risk guard, Node.js dashboard, and punitive adversarial backtest harness (26/26 cargo test).", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows", "url": "https://kits.onlybugs05.xyz/hypernova-rust-execution-kit/", "image": "https://kits.onlybugs05.xyz/og-image.png", "offers": {"@type": "Offer", "price": "59.00", "priceCurrency": "USD", "priceValidUntil": "2027-12-31", "availability": "https://schema.org/InStock", "url": "https://checkout.dodopayments.com/buy/pdt_0NupfBWkPpNubEPUO1odZ?singlePage=true"}}, {"@type": "SoftwareApplication", "name": "Lighter Zero-Fee Bot Kit", "description": "Python perpetuals starter built on the official lighter-sdk for zero-fee Maker/Taker accounts. Streams Hyperliquid and Lighter orderbooks side-by-side with dry-run default (5/5 pytest passing).", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows", "url": "https://kits.onlybugs05.xyz/lighter-zero-fee-bot-kit/", "image": "https://kits.onlybugs05.xyz/og-image.png", "offers": {"@type": "Offer", "price": "39.00", "priceCurrency": "USD", "priceValidUntil": "2027-12-31", "availability": "https://schema.org/InStock", "url": "https://checkout.dodopayments.com/buy/pdt_0NupfBb4e7YFHONfPN0sy?singlePage=true"}}, {"@type": "SoftwareApplication", "name": "SolSight RWA Mobile Kit", "description": "Production-structured Expo React Native Solana Mobile Wallet Adapter (MWA) Android app + TypeScript Express proxy for CoinGecko RWA, Jupiter swaps, and Seeker Genesis Token SIWS auth (tsc --noEmit ok).", "applicationCategory": "DeveloperApplication", "operatingSystem": "Android, Linux, macOS", "url": "https://kits.onlybugs05.xyz/solsight-rwa-mobile-kit/", "image": "https://kits.onlybugs05.xyz/og-image.png", "offers": {"@type": "Offer", "price": "59.00", "priceCurrency": "USD", "priceValidUntil": "2027-12-31", "availability": "https://schema.org/InStock", "url": "https://checkout.dodopayments.com/buy/pdt_0NupfBeiUwengI7xVom5Y?singlePage=true"}}, {"@type": "SoftwareApplication", "name": "SolTerm — Rust + Solana Terminal (TUI & CLI)", "description": "Keyboard-first Solana developer terminal and scriptable --json CLI in pure Rust (bs58, sha2, curve25519-dalek, ureq/rustls). Zero solana-cli needed, offline Ed25519 & PDA deriver, 6/6 cargo test, MIT.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows", "url": "https://kits.onlybugs05.xyz/solterm-rust-solana-tui/", "image": "https://kits.onlybugs05.xyz/og-image.png", "offers": {"@type": "Offer", "price": "29.00", "priceCurrency": "USD", "priceValidUntil": "2027-12-31", "availability": "https://schema.org/InStock", "url": "https://checkout.dodopayments.com/buy/pdt_0NuqUlHm2UeynHiGFqZKQ?singlePage=true"}}, {"@type": "Product", "name": "All-Access Bundle (5 Kits) + Catalyst-X Bonus", "description": "Get Hypernova Rust Execution Kit, Lighter Zero-Fee Bot Kit, SolSight RWA Mobile Kit, SolTerm Rust Solana TUI, and the Catalyst-X NLP Alert Kit free. 42/42 unit tests passing + backend tsc clean. Save $87.", "image": "https://kits.onlybugs05.xyz/og-image.png", "url": "https://kits.onlybugs05.xyz/all-access-bundle/", "brand": {"@type": "Brand", "name": "onlybugs05"}, "offers": {"@type": "Offer", "price": "99.00", "priceCurrency": "USD", "priceValidUntil": "2027-12-31", "availability": "https://schema.org/InStock", "url": "https://checkout.dodopayments.com/buy/pdt_0NupfBiZFuhfYXSv36oVe?singlePage=true"}}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do any of these kits guarantee trading profits?", "acceptedAnswer": {"@type": "Answer", "text": "No. The Hypernova bundle includes our December 2026 adversarial backtest showing why the legacy L2 whale-wall strategy failed out-of-sample (-0.57R/trade, PF 0.48, do not trade). You are buying clean, tested WebSocket, risk-guard, CLI, and Solana Mobile plumbing."}}, {"@type": "Question", "name": "How fast is delivery after I pay?", "acceptedAnswer": {"@type": "Answer", "text": "Card, Apple Pay, and Google Pay via Dodo Payments email presigned ZIP download links automatically within seconds (tax inclusive). Direct UPI and USDC orders are delivered manually once you email your transaction hash to hrushikeshjetti13@gmail.com."}}, {"@type": "Question", "name": "Are secrets or API keys stripped from the ZIPs?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every archive is built cleanly from scrubbed templates (.env.example only), verified with zero secret hits, and tested after extraction (42/42 unit tests passing across Python & Rust plus backend tsc --noEmit)."}}, {"@type": "Question", "name": "Which payment methods and networks are supported?", "acceptedAnswer": {"@type": "Answer", "text": "Dodo Payments (cards, Apple Pay, Google Pay), Merchant UPI in India (Q020175937@ybl / Sri Rama Rice), EVM USDC (Base, Arbitrum, Optimism, Ethereum, Polygon, BSC), and native SPL USDC on Solana mainnet."}}, {"@type": "Question", "name": "What license do I receive?", "acceptedAnswer": {"@type": "Answer", "text": "SolTerm is MIT-licensed. The other kits include a commercial single-user license (LICENSE-COMMERCIAL.txt): use them to build your own private or client apps, with no resale or redistribution of the raw kit archives."}}, {"@type": "Question", "name": "What is the best value if I want multiple kits?", "acceptedAnswer": {"@type": "Answer", "text": "The $99 All-Access Bundle includes all 4 paid kits ($186 combined) plus the Catalyst-X Crypto News NLP Alert Kit free — saving $87."}}]}]}</script>
 </head>
 <body>
   <div class="container">
     <header>
-      <a class="wordmark" href="#top">Hrushikesh Jetti <span>/ software kits</span></a>
+      <a class="wordmark" href="/">Hrushikesh Jetti <span>/ software kits</span></a>
       <nav aria-label="Primary">
-        <a href="#catalog">Catalog</a>
+        <a href="/#catalog">Catalog</a>
+        <a href="/all-access-bundle/">Bundle ($99)</a>
         <a href="#checkout">Buy</a>
-        <a href="#disclosure">Disclosure</a>
         <a href="https://onlybugs05.xyz/">Writing</a>
         <a href="https://github.com/onlybugs05" target="_blank" rel="noopener">GitHub</a>
         <a href="https://x.com/OnlyBugs05" target="_blank" rel="noopener">@OnlyBugs05</a>
@@ -556,11 +44,11 @@
       <section class="intro">
         <h1>Clean Rust, Python, and Solana source kits, without the hype.</h1>
         <p>
-          These are working codebases extracted from my own builds, scrubbed of every secret, and tested from clean archives.
-          Built by <strong>@onlybugs05</strong> — Emergent Ventures grant recipient for <code>sol-fastlane</code> and Anchor v2 contributor.
+          Working codebases extracted from my own builds, scrubbed of every secret, and tested from clean archives.
+          Built by <strong>@onlybugs05</strong> — Emergent Ventures grant recipient for <code>sol-fastlane-rs</code> and Anchor v2 contributor.
         </p>
         <div class="meta-strip">
-          <span>Single-user commercial license</span>
+          <span>42/42 unit tests passing</span>
           <span>Instant ZIP delivery</span>
           <span>USDC · UPI · Dodo Payments</span>
         </div>
@@ -575,25 +63,19 @@
         <li class="kit-row is-selected" data-kit="hypernova">
           <div>
             <div class="kit-title-row">
-              <h3>Hypernova Rust Execution Kit</h3>
+              <h3><a href="/hypernova-rust-execution-kit/">Hypernova Rust Execution Kit</a></h3>
               <span class="kit-stack">Rust · Tokio · Node.js · Python</span>
             </div>
-            <p class="kit-desc">
-              Async perpetuals execution engine with WebSocket account streaming, fee-aware dual-floor risk sizing, a lightweight live monitoring dashboard, and a punitive adversarial backtest harness.
-            </p>
-            <p class="kit-proof">
-              26/26 cargo test passing<span class="sep">|</span>server.js syntax ok<span class="sep">|</span>43 files · 189.6 KB zip<span class="sep">|</span><a href="https://github.com/onlybugs05/perp-bot-adversarial-backtest" target="_blank" rel="noopener">read adversarial report</a>
-            </p>
+            <p class="kit-desc">Async perpetuals execution engine with WebSocket account streaming, fee-aware dual-floor risk sizing, a lightweight live monitoring dashboard, and a punitive adversarial backtest harness.</p>
+            <p class="kit-proof">26/26 cargo test passing<span class="sep">|</span>43 files · 189.6 KB zip<span class="sep">|</span>Commercial single-user</p>
+            <div class="kit-links">
+              <a href="/hypernova-rust-execution-kit/">Full spec &amp; FAQ →</a>
+              <a href="https://onlybugs05.xyz/posts/adversarial-backtest-rust-perp-bot/">Read the adversarial backtest post-mortem</a>
+              <a href="https://github.com/onlybugs05/perp-bot-adversarial-backtest" target="_blank" rel="noopener">MIT backtest report on GitHub</a>
+            </div>
             <details class="spec">
-              <summary>Included files &amp; test details</summary>
-              <div class="spec-body">
-                <ul>
-                  <li><code>src/</code> — client, risk guard, <code>stream.rs</code>, 1H Donchian &amp; Dual Swing engine, Telegram notifier</li>
-                  <li><code>dashboard/</code> — local Node.js + HTML real-time monitoring UI</li>
-                  <li><code>research/</code> — <code>audit.py</code>, <code>strategy.py</code>, <code>ADVERSARIAL_BACKTEST_REPORT.md</code></li>
-                  <li>Deployment templates: <code>deploy.sh</code>, <code>hypernova_bot.service</code>, <code>.env.example</code></li>
-                </ul>
-              </div>
+              <summary>Included files preview</summary>
+              <div class="spec-body"><ul><li><code>src/</code> — HTTP/WS client, risk guard, <code>stream.rs</code>, 1H Donchian &amp; Dual Swing engine, Telegram notifier</li><li><code>dashboard/</code> — local Node.js + HTML real-time monitoring UI (<code>server.js</code> syntax checked)</li><li><code>research/</code> — <code>audit.py</code>, <code>strategy.py</code>, <code>ADVERSARIAL_BACKTEST_REPORT.md</code></li><li>Deployment templates: <code>deploy.sh</code>, <code>hypernova_bot.service</code>, <code>.env.example</code></li></ul></div>
             </details>
           </div>
           <div class="kit-buy">
@@ -603,28 +85,22 @@
             <button type="button" class="link-btn" onclick="selectKit('hypernova')">UPI / USDC</button>
           </div>
         </li>
-
         <li class="kit-row" data-kit="lighter">
           <div>
             <div class="kit-title-row">
-              <h3>Lighter Zero-Fee Bot Kit</h3>
+              <h3><a href="/lighter-zero-fee-bot-kit/">Lighter Zero-Fee Bot Kit</a></h3>
               <span class="kit-stack">Python · lighter-sdk · WebSockets</span>
             </div>
-            <p class="kit-desc">
-              Dual-engine starter built on the official <code>lighter-sdk</code> for zero-fee Maker/Taker perp accounts. Streams Hyperliquid and Lighter books side-by-side with dry-run mode on by default.
-            </p>
-            <p class="kit-proof">
-              5/5 pytest passing<span class="sep">|</span>dry-run default<span class="sep">|</span>14 files · 30.7 KB zip
-            </p>
+            <p class="kit-desc">Dual-engine starter built on the official <code>lighter-sdk</code> for zero-fee Maker/Taker perp accounts. Streams Hyperliquid and Lighter books side-by-side with dry-run mode on by default.</p>
+            <p class="kit-proof">5/5 pytest passing<span class="sep">|</span>14 files · 30.7 KB zip<span class="sep">|</span>Commercial single-user</p>
+            <div class="kit-links">
+              <a href="/lighter-zero-fee-bot-kit/">Full spec &amp; FAQ →</a>
+              <a href="https://onlybugs05.xyz/posts/adversarial-backtest-rust-perp-bot/">Why we model slippage & friction first</a>
+              <a href="https://github.com/onlybugs05/perp-bot-adversarial-backtest" target="_blank" rel="noopener">See our friction & fill methodology</a>
+            </div>
             <details class="spec">
-              <summary>Included files &amp; test details</summary>
-              <div class="spec-body">
-                <ul>
-                  <li><code>engine.py</code>, <code>feeds.py</code>, <code>bot.py</code>, <code>lighter_client.py</code>, <code>risk.py</code></li>
-                  <li>3-stage progressive profit ratchet and 4-tier regime health governor</li>
-                  <li><code>tests/</code> (5 passing), <code>requirements.txt</code>, <code>lighter_bot.service</code>, <code>.env.example</code></li>
-                </ul>
-              </div>
+              <summary>Included files preview</summary>
+              <div class="spec-body"><ul><li><code>engine.py</code>, <code>feeds.py</code>, <code>bot.py</code>, <code>lighter_client.py</code>, and <code>risk.py</code></li><li>3-stage progressive profit ratchet and 4-tier regime health governor</li><li><code>tests/</code> — 5 passing pytest unit tests run from a clean archive</li><li><code>requirements.txt</code>, <code>lighter_bot.service</code> systemd template, and <code>.env.example</code></li></ul></div>
             </details>
           </div>
           <div class="kit-buy">
@@ -634,28 +110,22 @@
             <button type="button" class="link-btn" onclick="selectKit('lighter')">UPI / USDC</button>
           </div>
         </li>
-
         <li class="kit-row" data-kit="solsight">
           <div>
             <div class="kit-title-row">
-              <h3>SolSight RWA Mobile Kit</h3>
+              <h3><a href="/solsight-rwa-mobile-kit/">SolSight RWA Mobile Kit</a></h3>
               <span class="kit-stack">Expo · Solana MWA · Express · TS</span>
             </div>
-            <p class="kit-desc">
-              Native Android Solana Mobile Wallet Adapter app paired with an Express proxy so API keys never ship inside the APK. Covers CoinGecko RWA lookups, Jupiter swaps, and Seeker Genesis Token auth.
-            </p>
-            <p class="kit-proof">
-              backend tsc --noEmit ok<span class="sep">|</span>Android widget + QR lens<span class="sep">|</span>387 files · 3.68 MB zip
-            </p>
+            <p class="kit-desc">Native Android Solana Mobile Wallet Adapter app paired with an Express proxy so API keys never ship inside the APK. Covers CoinGecko RWA lookups, Jupiter swaps, and Seeker Genesis Token auth.</p>
+            <p class="kit-proof">backend tsc --noEmit ok<span class="sep">|</span>387 files · 3.68 MB zip<span class="sep">|</span>Commercial single-user</p>
+            <div class="kit-links">
+              <a href="/solsight-rwa-mobile-kit/">Full spec &amp; FAQ →</a>
+              <a href="https://onlybugs05.xyz/posts/solterm-rust-solana-tui-cli/">See our pure-Rust Solana tooling post</a>
+              <a href="https://github.com/onlybugs05/sol-fastlane-rs" target="_blank" rel="noopener">sol-fastlane-rs on GitHub</a>
+            </div>
             <details class="spec">
-              <summary>Included files &amp; test details</summary>
-              <div class="spec-body">
-                <ul>
-                  <li><code>mobile/</code> — Expo React Native app, QR camera lens, shake deck, Android home widget</li>
-                  <li><code>backend/</code> — TypeScript Express proxy for CoinGecko RWA, Jupiter, SIWS + SGT verification</li>
-                  <li><code>looks.html</code> — standalone interactive UI preview you can open in any browser</li>
-                </ul>
-              </div>
+              <summary>Included files preview</summary>
+              <div class="spec-body"><ul><li><code>mobile/</code> — Expo React Native Android app, QR camera lens, shake deck, and Android home-screen widget</li><li><code>backend/</code> — TypeScript Express proxy for CoinGecko RWA endpoints, Jupiter swaps, and SIWS + Seeker Genesis Token (SGT) verification</li><li><code>looks.html</code> — standalone interactive UI preview you can open locally in any browser</li><li><code>LICENSE-COMMERCIAL.txt</code> — commercial single-user license</li></ul></div>
             </details>
           </div>
           <div class="kit-buy">
@@ -665,28 +135,22 @@
             <button type="button" class="link-btn" onclick="selectKit('solsight')">UPI / USDC</button>
           </div>
         </li>
-
         <li class="kit-row" data-kit="solterm">
           <div>
             <div class="kit-title-row">
-              <h3>SolTerm — Rust + Solana Terminal (TUI &amp; CLI)</h3>
+              <h3><a href="/solterm-rust-solana-tui/">SolTerm — Rust + Solana Terminal (TUI & CLI)</a></h3>
               <span class="kit-stack">Rust · Crossterm · Ed25519 · JSON-RPC</span>
             </div>
-            <p class="kit-desc">
-              Keyboard-first Solana developer terminal and scriptable <code>--json</code> CLI using pure-Rust crypto (<code>bs58</code>, <code>sha2</code>, <code>curve25519-dalek</code>) — works even without the <code>solana</code> CLI installed. Zero private keys handled.
-            </p>
-            <p class="kit-proof">
-              6/6 cargo test passing<span class="sep">|</span>NO_COLOR &amp; reduced motion<span class="sep">|</span>13 files · 46.8 KB zip
-            </p>
+            <p class="kit-desc">Keyboard-first Solana developer terminal and scriptable <code>--json</code> CLI using pure-Rust crypto (<code>bs58</code>, <code>sha2</code>, <code>curve25519-dalek</code>) — works even without the <code>solana</code> CLI installed. Zero private keys handled.</p>
+            <p class="kit-proof">6/6 cargo test passing<span class="sep">|</span>13 files · 46.8 KB zip · MIT<span class="sep">|</span>MIT license</p>
+            <div class="kit-links">
+              <a href="/solterm-rust-solana-tui/">Full spec &amp; FAQ →</a>
+              <a href="https://onlybugs05.xyz/posts/solterm-rust-solana-tui-cli/">Read the full SolTerm architecture write-up</a>
+              <a href="https://github.com/onlybugs05/sol-flame" target="_blank" rel="noopener">See sol-flame profiler on GitHub</a>
+            </div>
             <details class="spec">
-              <summary>Included files &amp; test details</summary>
-              <div class="spec-body">
-                <ul>
-                  <li>4 views: <code>Overview</code> (TPS sparkline, fees, epoch), <code>Inspect</code> (auto-detect address/tx + logs + Rust snippet), <code>Tools</code> (offline SOL↔Lamports, Ed25519 curve check, PDA deriver), <code>Rust</code> (toolchain doctor)</li>
-                  <li>Full CLI subcommands with <code>--json</code>, <code>--cluster</code>, and <code>--rpc</code></li>
-                  <li>Includes <code>DESIGN.md</code>, <code>design-system/tokens.json</code>, MIT license</li>
-                </ul>
-              </div>
+              <summary>Included files preview</summary>
+              <div class="spec-body"><ul><li>4 interactive TUI views: <code>Overview</code> (TPS sparkline, fees, epoch), <code>Inspect</code> (auto-detect address/tx + logs + Rust snippet), <code>Tools</code> (offline SOL↔Lamports, Ed25519 curve check, PDA deriver), <code>Rust</code> (toolchain doctor)</li><li>Full CLI subcommands with <code>--json</code>, <code>--cluster</code>, and <code>--rpc</code> flags for scripting and CI</li><li><code>DESIGN.md</code> and <code>design-system/tokens.json</code> for extending the terminal UI</li><li>MIT license — 13 clean source files, 46.8 KB zip, 6/6 <code>cargo test</code> passing</li></ul></div>
             </details>
           </div>
           <div class="kit-buy">
@@ -696,19 +160,23 @@
             <button type="button" class="link-btn" onclick="selectKit('solterm')">UPI / USDC</button>
           </div>
         </li>
-
         <li class="kit-row bundle-row" data-kit="bundle">
           <div>
             <div class="kit-title-row">
-              <h3>All-Access Bundle (5 Kits) + Catalyst-X Bonus</h3>
-              <span class="kit-stack">All 5 ZIPs · save $87</span>
+              <h3><a href="/all-access-bundle/">All-Access Bundle (5 Kits) + Catalyst-X Bonus</a></h3>
+              <span class="kit-stack">Rust · Python · Expo · TS · 5 ZIPs</span>
             </div>
-            <p class="kit-desc">
-              Includes Hypernova Rust Kit, Lighter Zero-Fee Bot Kit, SolSight RWA Mobile Kit, <strong>SolTerm Rust + Solana Terminal</strong>, plus the <strong>Catalyst-X Crypto News NLP Alert Kit</strong> (5/5 unittest passing, 30 KB) free.
-            </p>
-            <p class="kit-proof">
-              42/42 Python &amp; Rust unit tests passing<span class="sep">|</span>backend tsc ok<span class="sep">|</span>5 clean archives
-            </p>
+            <p class="kit-desc">Includes Hypernova Rust Kit ($59), Lighter Zero-Fee Bot Kit ($39), SolSight RWA Mobile Kit ($59), <strong>SolTerm Rust + Solana Terminal ($29)</strong>, plus the <strong>Catalyst-X Crypto News NLP Alert Kit</strong> (5/5 unittest passing, 30 KB) free.</p>
+            <p class="kit-proof">42/42 Python & Rust unit tests passing<span class="sep">|</span>5 clean archives · save $87<span class="sep">|</span>Commercial single-user (SolTerm MIT)</p>
+            <div class="kit-links">
+              <a href="/all-access-bundle/">Full spec &amp; FAQ →</a>
+              <a href="https://onlybugs05.xyz/posts/adversarial-backtest-rust-perp-bot/">Read the adversarial backtest report</a>
+              <a href="https://github.com/onlybugs05/perp-bot-adversarial-backtest" target="_blank" rel="noopener">MIT backtest repo on GitHub</a>
+            </div>
+            <details class="spec">
+              <summary>Included files preview</summary>
+              <div class="spec-body"><ul><li><code>hypernova-rust-bot-kit-v1.0.zip</code> ($59 value) — 43 files, 26/26 <code>cargo test</code>, dashboard + <code>audit.py</code></li><li><code>lighter-zero-fee-bot-kit-v1.0.zip</code> ($39 value) — 14 files, 5/5 <code>pytest</code>, dry-run default</li><li><code>solsight-rwa-mobile-kit-v1.0.zip</code> ($59 value) — 387 files, <code>tsc --noEmit</code> ok, Expo MWA + SGT proxy</li><li><code>solterm-rust-solana-tui-v1.0.zip</code> ($29 value) — 13 files, 6/6 <code>cargo test</code>, pure-Rust TUI + CLI (MIT)</li></ul></div>
+            </details>
           </div>
           <div class="kit-buy">
             <div class="price-usd">$99</div>
@@ -718,6 +186,25 @@
           </div>
         </li>
       </ul>
+
+      <div class="section-head" id="compare">
+        <h2>Quick comparison</h2>
+        <span>pick the stack you need</span>
+      </div>
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr><th>Kit</th><th>Stack</th><th>Verified Proof</th><th>Best For</th><th>Price</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="/hypernova-rust-execution-kit/"><strong>Hypernova Rust Kit</strong></a></td><td>Rust · Tokio · Node.js · Python</td><td>26/26 cargo test passing</td><td>Rust perp bot infrastructure & backtest realism</td><td class="num">$59</td></tr>
+            <tr><td><a href="/lighter-zero-fee-bot-kit/"><strong>Lighter Bot Kit</strong></a></td><td>Python · lighter-sdk · WebSockets</td><td>5/5 pytest passing</td><td>Zero-fee perp prototyping & cross-venue feeds</td><td class="num">$39</td></tr>
+            <tr><td><a href="/solsight-rwa-mobile-kit/"><strong>SolSight RWA Kit</strong></a></td><td>Expo · Solana MWA · Express · TS</td><td>backend tsc --noEmit ok</td><td>Solana Android apps & Seeker hackathon/dApp Store builds</td><td class="num">$59</td></tr>
+            <tr><td><a href="/solterm-rust-solana-tui/"><strong>SolTerm Rust TUI</strong></a></td><td>Rust · Crossterm · Ed25519 · JSON-RPC</td><td>6/6 cargo test passing</td><td>Fast Solana inspection over SSH & CI scripting</td><td class="num">$29</td></tr>
+            <tr><td><a href="/all-access-bundle/"><strong>All-Access Bundle</strong></a></td><td>Rust · Python · Expo · TS · 5 ZIPs</td><td>42/42 Python & Rust unit tests passing</td><td>Best value — all 5 verified archives (save $87)</td><td class="num">$99</td></tr>
+          </tbody>
+        </table>
+      </div>
 
       <section class="checkout" id="checkout" aria-labelledby="checkout-heading">
         <div class="checkout-grid">
@@ -738,7 +225,7 @@
                 <button type="button" class="btn btn-sm" onclick="copyText('Q020175937@ybl', 'UPI ID copied')">Copy</button>
               </div>
               <div class="actions-row">
-                <a class="btn btn-sm" id="upi-pay-link" href="upi://pay?pa=Q020175937@ybl&pn=Sri%20Rama%20Rice&am=5000&cu=INR&tn=Hypernova%20Rust%20Kit">Open UPI app</a>
+                <a class="btn btn-sm" id="upi-pay-link" href="upi://pay?pa=Q020175937@ybl&amp;pn=Sri%20Rama%20Rice&amp;am=5000&amp;cu=INR&amp;tn=Hypernova%20Rust%20Kit">Open UPI app</a>
               </div>
             </div>
 
@@ -771,7 +258,7 @@
                 <h3>Card / Apple Pay / Google Pay (Dodo Payments)</h3>
                 <span>Instant auto-delivery</span>
               </div>
-              <p id="dodo-note">One-click checkout via Dodo Payments (tax inclusive). Presigned ZIP download links are emailed immediately after payment.</p>
+              <p>One-click checkout via Dodo Payments (tax inclusive). Presigned ZIP download links are emailed immediately after payment.</p>
               <div class="actions-row">
                 <a class="btn btn-primary" id="dodo-pay-btn" href="https://checkout.dodopayments.com/buy/pdt_0NupfBWkPpNubEPUO1odZ?singlePage=true" target="_blank" rel="noopener">Pay $59 via Dodo</a>
               </div>
@@ -781,36 +268,24 @@
           <div class="qr-panel">
             <div class="qr-item">
               <div class="qr-frame">
-                <img src="upi-qr.png" alt="Merchant UPI QR code for Q020175937@ybl (Sri Rama Rice)" width="196" height="196" />
+                <img src="upi-qr.png" alt="Merchant UPI QR code for Q020175937@ybl (Sri Rama Rice)" width="196" height="196" loading="lazy" />
               </div>
-              <p class="qr-caption">
-                <strong>Merchant UPI</strong><br/>
-                Payee: <strong>Sri Rama Rice</strong><br/>
-                <code>Q020175937@ybl</code>
-              </p>
+              <p class="qr-caption"><strong>Merchant UPI</strong><br/>Payee: <strong>Sri Rama Rice</strong><br/><code>Q020175937@ybl</code></p>
             </div>
             <div class="qr-item">
               <div class="qr-frame">
-                <img src="evm-usdc-qr.png" alt="QR code for EVM USDC receiving address 0x1FbeE5Eaa3e8723A4A6982ad7b734b7F49c40ab3" width="196" height="196" />
+                <img src="evm-usdc-qr.png" alt="QR code for EVM USDC address 0x1FbeE5Eaa3e8723A4A6982ad7b734b7F49c40ab3" width="196" height="196" loading="lazy" />
               </div>
-              <p class="qr-caption">
-                <strong>EVM USDC</strong><br/>
-                Base · Arb · OP · ETH · Poly · BSC<br/>
-                <code>0x1Fbe…0ab3</code>
-              </p>
+              <p class="qr-caption"><strong>EVM USDC</strong><br/>Base · Arb · OP · ETH · Poly · BSC<br/><code>0x1Fbe…0ab3</code></p>
             </div>
             <div class="qr-item">
               <div class="qr-frame">
-                <img src="sol-usdc-qr.png" alt="QR code for Solana USDC receiving address 7Ke37JzmsUz1WSoQSHUVFhbojoEW38jXd3ZoDFeZcfmG" width="196" height="196" />
+                <img src="sol-usdc-qr.png" alt="QR code for Solana USDC address 7Ke37JzmsUz1WSoQSHUVFhbojoEW38jXd3ZoDFeZcfmG" width="196" height="196" loading="lazy" />
               </div>
-              <p class="qr-caption">
-                <strong>Solana USDC</strong><br/>
-                Solana Mainnet (SPL)<br/>
-                <code>7Ke37J…cfmG</code>
-              </p>
+              <p class="qr-caption"><strong>Solana USDC</strong><br/>Solana Mainnet (SPL)<br/><code>7Ke37J…cfmG</code></p>
             </div>
             <p class="qr-note">
-              Every bundle includes a commercial single-user license (<code style="font-family:var(--mono);font-size:0.76rem;color:var(--ink);">LICENSE-COMMERCIAL.txt</code>). No resale or redistribution.
+              Every bundle includes a clean license (<code>LICENSE-COMMERCIAL.txt</code>; SolTerm is MIT). No resale or redistribution.
             </p>
           </div>
         </div>
@@ -823,15 +298,48 @@
             <strong>None of these kits guarantee trading profits.</strong> The Hypernova bundle deliberately ships with our December 2026 adversarial backtest report documenting why the legacy L2 whale-wall strategy failed strict out-of-sample testing (<strong>-0.57R/trade</strong>, profit factor <strong>0.48</strong>, marked do not trade).
           </p>
           <p>
-            Buy these kits for working WebSocket plumbing, risk-guard architecture, backtesting code, and Solana Mobile boilerplate that otherwise take weeks to write from scratch. All trading software defaults to dry-run/paper mode.
+            Buy these kits for working WebSocket plumbing, risk-guard architecture, backtesting code, pure-Rust Solana CLI tools, and Solana Mobile boilerplate that otherwise take weeks to write from scratch. All trading software defaults to dry-run/paper mode.
           </p>
         </div>
       </section>
+
+      <div class="section-head" id="faq">
+        <h2>Frequently asked questions</h2>
+        <span>licensing, delivery &amp; testing</span>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Do any of these kits guarantee trading profits?</summary>
+          <p>No. The Hypernova bundle includes our December 2026 adversarial backtest showing why the legacy L2 whale-wall strategy failed out-of-sample (-0.57R/trade, PF 0.48, do not trade). You are buying clean, tested WebSocket, risk-guard, CLI, and Solana Mobile plumbing.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How fast is delivery after I pay?</summary>
+          <p>Card, Apple Pay, and Google Pay via Dodo Payments email presigned ZIP download links automatically within seconds (tax inclusive). Direct UPI and USDC orders are delivered manually once you email your transaction hash to hrushikeshjetti13@gmail.com.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Are secrets or API keys stripped from the ZIPs?</summary>
+          <p>Yes. Every archive is built cleanly from scrubbed templates (.env.example only), verified with zero secret hits, and tested after extraction (42/42 unit tests passing across Python &amp; Rust plus backend tsc --noEmit).</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which payment methods and networks are supported?</summary>
+          <p>Dodo Payments (cards, Apple Pay, Google Pay), Merchant UPI in India (Q020175937@ybl / Sri Rama Rice), EVM USDC (Base, Arbitrum, Optimism, Ethereum, Polygon, BSC), and native SPL USDC on Solana mainnet.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What license do I receive?</summary>
+          <p>SolTerm is MIT-licensed. The other kits include a commercial single-user license (LICENSE-COMMERCIAL.txt): use them to build your own private or client apps, with no resale or redistribution of the raw kit archives.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is the best value if I want multiple kits?</summary>
+          <p>The $99 All-Access Bundle includes all 4 paid kits ($186 combined) plus the Catalyst-X Crypto News NLP Alert Kit free — saving $87.</p>
+        </details>
+      </div>
     </main>
 
     <footer>
       <span>© 2026 Hrushikesh Jetti · Hyderabad, India</span>
       <span>
+        <a href="https://onlybugs05.xyz/">onlybugs05.xyz</a>
+        &nbsp;·&nbsp;
         <a href="mailto:hrushikeshjetti13@gmail.com">hrushikeshjetti13@gmail.com</a>
         &nbsp;·&nbsp;
         <a href="https://github.com/onlybugs05" target="_blank" rel="noopener">GitHub</a>
@@ -840,86 +348,13 @@
       </span>
     </footer>
   </div>
-
   <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
-
   <script>
-    const KITS = {
-      hypernova: {
-        name: "Hypernova Rust Execution Kit",
-        usd: 59,
-        inr: 5000,
-        note: "Hypernova Rust Kit",
-        dodoUrl: "https://checkout.dodopayments.com/buy/pdt_0NupfBWkPpNubEPUO1odZ?singlePage=true"
-      },
-      lighter: {
-        name: "Lighter Zero-Fee Bot Kit",
-        usd: 39,
-        inr: 3300,
-        note: "Lighter Bot Kit",
-        dodoUrl: "https://checkout.dodopayments.com/buy/pdt_0NupfBb4e7YFHONfPN0sy?singlePage=true"
-      },
-      solsight: {
-        name: "SolSight RWA Mobile Kit",
-        usd: 59,
-        inr: 5000,
-        note: "SolSight RWA Kit",
-        dodoUrl: "https://checkout.dodopayments.com/buy/pdt_0NupfBeiUwengI7xVom5Y?singlePage=true"
-      },
-      solterm: {
-        name: "SolTerm — Rust + Solana Terminal (TUI & CLI)",
-        usd: 29,
-        inr: 2500,
-        note: "SolTerm Rust TUI",
-        dodoUrl: "https://checkout.dodopayments.com/buy/pdt_0NuqUlHm2UeynHiGFqZKQ?singlePage=true"
-      },
-      bundle: {
-        name: "All-Access Bundle (5 Kits) + Catalyst-X Bonus",
-        usd: 99,
-        inr: 8400,
-        note: "All-Access Bundle",
-        dodoUrl: "https://checkout.dodopayments.com/buy/pdt_0NupfBiZFuhfYXSv36oVe?singlePage=true"
-      }
-    };
-
-    function selectKit(id) {
-      const k = KITS[id];
-      if (!k) return;
-
-      document.querySelectorAll(".kit-row").forEach((row) => {
-        const active = row.dataset.kit === id;
-        row.classList.toggle("is-selected", active);
-      });
-
-      const summary = document.getElementById("selected-summary");
-      summary.innerHTML =
-        "Selected: <strong>" + k.name + "</strong> — <strong>$" + k.usd +
-        "</strong> USD (<strong>₹" + k.inr.toLocaleString("en-IN") +
-        "</strong> INR). Dodo Payments delivers ZIPs automatically; for direct UPI/USDC, send your tx hash to <a href=\"mailto:hrushikeshjetti13@gmail.com\">hrushikeshjetti13@gmail.com</a>.";
-
-      document.getElementById("upi-amount-label").textContent = "₹" + k.inr.toLocaleString("en-IN");
-      document.getElementById("usdc-amount-label").textContent = k.usd + " USDC";
-      const solAmt = document.getElementById("sol-usdc-amount-label");
-      if (solAmt) solAmt.textContent = k.usd + " USDC";
-      document.getElementById("upi-pay-link").href =
-        "upi://pay?pa=Q020175937@ybl&pn=" + encodeURIComponent("Sri Rama Rice") +
-        "&am=" + k.inr + "&cu=INR&tn=" + encodeURIComponent(k.note);
-
-      const dodoBtn = document.getElementById("dodo-pay-btn");
-      if (dodoBtn && k.dodoUrl) {
-        dodoBtn.href = k.dodoUrl;
-        dodoBtn.textContent = "Pay $" + k.usd + " via Dodo";
-      }
-      document.getElementById("checkout").scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
     let toastTimer;
     function copyText(text, msg) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
-      } else {
-        fallbackCopy(text, msg);
-      }
+      } else { fallbackCopy(text, msg); }
     }
     function fallbackCopy(text, msg) {
       const ta = document.createElement("textarea");
@@ -938,6 +373,66 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
     }
-    </script>
+  </script>
+  <script>
+    const KITS = {
+      "hypernova": {
+            "name": "Hypernova Rust Execution Kit",
+            "usd": 59,
+            "inr": 5000,
+            "note": "Hypernova Rust Kit",
+            "dodoUrl": "https://checkout.dodopayments.com/buy/pdt_0NupfBWkPpNubEPUO1odZ?singlePage=true"
+      },
+      "lighter": {
+            "name": "Lighter Zero-Fee Bot Kit",
+            "usd": 39,
+            "inr": 3300,
+            "note": "Lighter Bot Kit",
+            "dodoUrl": "https://checkout.dodopayments.com/buy/pdt_0NupfBb4e7YFHONfPN0sy?singlePage=true"
+      },
+      "solsight": {
+            "name": "SolSight RWA Mobile Kit",
+            "usd": 59,
+            "inr": 5000,
+            "note": "SolSight RWA Kit",
+            "dodoUrl": "https://checkout.dodopayments.com/buy/pdt_0NupfBeiUwengI7xVom5Y?singlePage=true"
+      },
+      "solterm": {
+            "name": "SolTerm \u2014 Rust + Solana Terminal (TUI & CLI)",
+            "usd": 29,
+            "inr": 2500,
+            "note": "SolTerm Rust TUI",
+            "dodoUrl": "https://checkout.dodopayments.com/buy/pdt_0NuqUlHm2UeynHiGFqZKQ?singlePage=true"
+      },
+      "bundle": {
+            "name": "All-Access Bundle (5 Kits) + Catalyst-X Bonus",
+            "usd": 99,
+            "inr": 8400,
+            "note": "All-Access Bundle",
+            "dodoUrl": "https://checkout.dodopayments.com/buy/pdt_0NupfBiZFuhfYXSv36oVe?singlePage=true"
+      }
+};
+    function selectKit(id) {
+      const k = KITS[id];
+      if (!k) return;
+      document.querySelectorAll(".kit-row").forEach((row) => {
+        row.classList.toggle("is-selected", row.dataset.kit === id);
+      });
+      document.getElementById("selected-summary").innerHTML =
+        "Selected: <strong>" + k.name + "</strong> — <strong>$" + k.usd +
+        "</strong> USD (<strong>₹" + k.inr.toLocaleString("en-IN") +
+        "</strong> INR). Dodo Payments delivers ZIPs automatically; for direct UPI/USDC, send your tx hash to <a href=\"mailto:hrushikeshjetti13@gmail.com\">hrushikeshjetti13@gmail.com</a>.";
+      document.getElementById("upi-amount-label").textContent = "₹" + k.inr.toLocaleString("en-IN");
+      document.getElementById("usdc-amount-label").textContent = k.usd + " USDC";
+      document.getElementById("sol-usdc-amount-label").textContent = k.usd + " USDC";
+      document.getElementById("upi-pay-link").href =
+        "upi://pay?pa=Q020175937@ybl&pn=" + encodeURIComponent("Sri Rama Rice") +
+        "&am=" + k.inr + "&cu=INR&tn=" + encodeURIComponent(k.note);
+      const dodoBtn = document.getElementById("dodo-pay-btn");
+      dodoBtn.href = k.dodoUrl;
+      dodoBtn.textContent = "Pay $" + k.usd + " via Dodo";
+      document.getElementById("checkout").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  </script>
 </body>
 </html>

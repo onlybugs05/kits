@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hypernova Rust Execution Kit — Async Tokio Perp Bot &amp; Adversarial Backtest | kits.onlybugs05.xyz</title>
+  <meta name="description" content="Source-available Rust + Tokio perpetuals execution engine with WebSocket account streaming, fee-aware dual-floor risk guard, Node.js dashboard, and punitive adversarial backtest harness (26/26 cargo test)." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://kits.onlybugs05.xyz/hypernova-rust-execution-kit/" />
+  <meta property="og:type" content="product" />
+  <meta property="og:site_name" content="onlybugs05 Engineering Source Kits" />
+  <meta property="og:url" content="https://kits.onlybugs05.xyz/hypernova-rust-execution-kit/" />
+  <meta property="og:title" content="Hypernova Rust Execution Kit — Async Tokio Perp Bot &amp; Adversarial Backtest | kits.onlybugs05.xyz" />
+  <meta property="og:description" content="Source-available Rust + Tokio perpetuals execution engine with WebSocket account streaming, fee-aware dual-floor risk guard, Node.js dashboard, and punitive adversarial backtest harness (26/26 cargo test)." />
+  <meta property="og:image" content="https://kits.onlybugs05.xyz/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@OnlyBugs05" />
+  <meta name="twitter:title" content="Hypernova Rust Execution Kit — Async Tokio Perp Bot &amp; Adversarial Backtest | kits.onlybugs05.xyz" />
+  <meta name="twitter:description" content="Source-available Rust + Tokio perpetuals execution engine with WebSocket account streaming, fee-aware dual-floor risk guard, Node.js dashboard, and punitive adversarial backtest harness (26/26 cargo test)." />
+  <meta name="twitter:image" content="https://kits.onlybugs05.xyz/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Hypernova Rust Execution Kit", "description": "Source-available Rust + Tokio perpetuals execution engine with WebSocket account streaming, fee-aware dual-floor risk guard, Node.js dashboard, and punitive adversarial backtest harness (26/26 cargo test).", "url": "https://kits.onlybugs05.xyz/hypernova-rust-execution-kit/", "image": "https://kits.onlybugs05.xyz/og-image.png", "offers": {"@type": "Offer", "price": "59.00", "priceCurrency": "USD", "priceValidUntil": "2027-12-31", "availability": "https://schema.org/InStock", "url": "https://checkout.dodopayments.com/buy/pdt_0NupfBWkPpNubEPUO1odZ?singlePage=true", "seller": {"@type": "Person", "name": "Hrushikesh Jetti", "url": "https://onlybugs05.xyz/"}}, "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Kits", "item": "https://kits.onlybugs05.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Hypernova Rust Kit", "item": "https://kits.onlybugs05.xyz/hypernova-rust-execution-kit/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Hypernova Rust Execution Kit guarantee trading profits?", "acceptedAnswer": {"@type": "Answer", "text": "No. The archive deliberately ships with our December 2026 adversarial backtest report documenting why the legacy whale-wall strategy lost (-0.57R/trade across 19 days of 1m Hyperliquid L2 snapshots). You are buying clean Rust execution infrastructure, risk-guard architecture, dashboard code, and the audit.py backtester."}}, {"@type": "Question", "name": "What tests were verified before packaging?", "acceptedAnswer": {"@type": "Answer", "text": "All 26/26 cargo test unit tests pass from a clean extracted archive, and dashboard/server.js passes syntax verification. Zero secrets or private keys are present."}}, {"@type": "Question", "name": "How is the ZIP delivered after purchase?", "acceptedAnswer": {"@type": "Answer", "text": "Paying by card, Apple Pay, or Google Pay via Dodo Payments emails an instant presigned ZIP download link. For direct UPI or USDC (Base/Arbitrum/Optimism/Ethereum/Polygon/BSC/Solana), email your transaction hash to hrushikeshjetti13@gmail.com for manual delivery."}}, {"@type": "Question", "name": "Can I upgrade to the All-Access Bundle?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — the $99 All-Access Bundle includes Hypernova plus Lighter, SolSight, SolTerm, and Catalyst-X (saving $87 vs buying individually)."}}]}]}</script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="wordmark" href="/">Hrushikesh Jetti <span>/ software kits</span></a>
+      <nav aria-label="Primary">
+        <a href="/#catalog">Catalog</a>
+        <a href="/all-access-bundle/">Bundle ($99)</a>
+        <a href="#checkout">Buy</a>
+        <a href="https://onlybugs05.xyz/">Writing</a>
+        <a href="https://github.com/onlybugs05" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://x.com/OnlyBugs05" target="_blank" rel="noopener">@OnlyBugs05</a>
+      </nav>
+    </header>
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">All Kits</a><span>/</span><span>Hypernova Rust Kit</span>
+    </nav>
+
+    <main id="top">
+      <section class="product-hero">
+        <div>
+          <p class="kicker">Rust · Tokio · Node.js · Python</p>
+          <h1>Hypernova Rust Execution Kit</h1>
+          <p class="lead">Async perpetuals execution engine with WebSocket account streaming, fee-aware dual-floor risk sizing, a lightweight live monitoring dashboard, and a punitive adversarial backtest harness.</p>
+          <div class="meta-strip">
+            <span>26/26 cargo test passing</span>
+            <span>43 files · 189.6 KB zip</span>
+            <span>Commercial single-user</span>
+          </div>
+          <div class="kit-links" style="margin-top:18px;">
+            <a href="https://onlybugs05.xyz/posts/adversarial-backtest-rust-perp-bot/">Read the adversarial backtest post-mortem →</a>
+            <a href="https://github.com/onlybugs05/perp-bot-adversarial-backtest" target="_blank" rel="noopener">MIT backtest report on GitHub ↗</a>
+          </div>
+        </div>
+        <aside class="buy-card" aria-label="Purchase options">
+          <div class="price-usd">$59</div>
+          <div class="price-meta">₹5,000 via India UPI · 59 USDC</div>
+          <a class="btn btn-primary" href="https://checkout.dodopayments.com/buy/pdt_0NupfBWkPpNubEPUO1odZ?singlePage=true" target="_blank" rel="noopener">Buy now — $59</a>
+          <a class="btn" href="#checkout">Pay via UPI or USDC</a>
+          <ul class="buy-card-facts">
+            <li><strong>Delivery:</strong> Instant ZIP (Dodo)</li>
+            <li><strong>Verified:</strong> 26/26 cargo test passing</li>
+            <li><strong>License:</strong> Commercial single-user</li>
+            <li><strong>Support:</strong> hrushikeshjetti13@gmail.com</li>
+          </ul>
+        </aside>
+      </section>
+
+      <div class="prose-grid">
+        <div class="prose-card">
+          <h3>What's included in the archive</h3>
+          <ul>
+            <li><code>src/</code> — HTTP/WS client, risk guard, <code>stream.rs</code>, 1H Donchian &amp; Dual Swing engine, Telegram notifier</li>
+            <li><code>dashboard/</code> — local Node.js + HTML real-time monitoring UI (<code>server.js</code> syntax checked)</li>
+            <li><code>research/</code> — <code>audit.py</code>, <code>strategy.py</code>, <code>ADVERSARIAL_BACKTEST_REPORT.md</code></li>
+            <li>Deployment templates: <code>deploy.sh</code>, <code>hypernova_bot.service</code>, <code>.env.example</code></li>
+            <li><code>LICENSE-COMMERCIAL.txt</code> — commercial single-user license (no resale or redistribution)</li>
+          </ul>
+        </div>
+        <div class="prose-card">
+          <h3>Architecture &amp; engineering highlights</h3>
+          <ul>
+            <li><strong>Async Tokio runtime:</strong> decoupled WebSocket stream ingestion, strategy evaluation, and order/risk execution.</li>
+            <li><strong>Fee-aware dual-floor risk guard:</strong> enforces daily loss caps and static account equity floors before sizing or placing orders.</li>
+            <li><strong>Punitive backtest simulator (<code>audit.py</code>):</strong> stop-first 1m ambiguity, maker/taker fees, adverse-selection slippage, volatility-spike doubling, and hourly funding settlement.</li>
+            <li><strong>Observability out of the box:</strong> lightweight Node.js dashboard + optional Telegram alert hooks.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="upsell-strip">
+        <div>
+          <strong>Get all 5 kits for $99 (save $87)</strong>
+          <p>The All-Access Bundle includes Hypernova Rust Kit plus every other kit and the Catalyst-X Crypto News NLP Alert Kit free.</p>
+        </div>
+        <a class="btn" href="/all-access-bundle/">See bundle →</a>
+      </div>
+
+      <section class="note" id="disclosure">
+        <h2>Honest disclosure</h2>
+        <div>
+          <p><strong>The legacy L2 whale-wall strategy failed out-of-sample testing</strong> (-0.57R/trade, profit factor 0.48, 27/27 parameter perturbations losing, 100% ruin in Monte Carlo).</p>
+          <p>Buy this kit for the <strong>execution plumbing, risk guard, monitoring dashboard, and honest backtest harness</strong> — not for a pre-packaged winning signal.</p>
+          <p>No live API keys, wallets, or secrets are included. Paper/dry-run config is required before any live deployment.</p>
+        </div>
+      </section>
+
+      <section class="checkout" id="checkout" aria-labelledby="checkout-heading">
+        <div class="checkout-grid">
+          <div>
+            <h2 id="checkout-heading">Direct checkout</h2>
+            <p class="selected-summary" id="selected-summary">
+              Selected: <strong>Hypernova Rust Execution Kit</strong> — <strong>$59</strong> USD (<strong>₹5,000</strong> INR). Dodo Payments delivers ZIPs automatically; for direct UPI/USDC, send your tx hash to <a href="mailto:hrushikeshjetti13@gmail.com">hrushikeshjetti13@gmail.com</a>.
+            </p>
+
+            <div class="rail">
+              <div class="rail-head">
+                <h3>Merchant UPI (India instant)</h3>
+                <span id="upi-amount-label">₹5,000</span>
+              </div>
+              <p>Payee name shown in your UPI app: <strong>Sri Rama Rice</strong>.</p>
+              <div class="copy-line">
+                <span class="mono-val" id="upi-id">Q020175937@ybl</span>
+                <button type="button" class="btn btn-sm" onclick="copyText('Q020175937@ybl', 'UPI ID copied')">Copy</button>
+              </div>
+              <div class="actions-row">
+                <a class="btn btn-sm" id="upi-pay-link" href="upi://pay?pa=Q020175937@ybl&amp;pn=Sri%20Rama%20Rice&amp;am=5000&amp;cu=INR&amp;tn=Hypernova%20Rust%20Kit">Open UPI app</a>
+              </div>
+            </div>
+
+            <div class="rail">
+              <div class="rail-head">
+                <h3>USDC (EVM networks)</h3>
+                <span id="usdc-amount-label">59 USDC</span>
+              </div>
+              <p>Supported: <strong>Base, Arbitrum, Optimism, Ethereum, Polygon, BSC</strong>.</p>
+              <div class="copy-line">
+                <span class="mono-val" id="usdc-addr">0x1FbeE5Eaa3e8723A4A6982ad7b734b7F49c40ab3</span>
+                <button type="button" class="btn btn-sm" onclick="copyText('0x1FbeE5Eaa3e8723A4A6982ad7b734b7F49c40ab3', 'EVM USDC address copied')">Copy</button>
+              </div>
+            </div>
+
+            <div class="rail">
+              <div class="rail-head">
+                <h3>USDC (Solana)</h3>
+                <span id="sol-usdc-amount-label">59 USDC</span>
+              </div>
+              <p>Native SPL USDC on <strong>Solana mainnet</strong>.</p>
+              <div class="copy-line">
+                <span class="mono-val" id="sol-usdc-addr">7Ke37JzmsUz1WSoQSHUVFhbojoEW38jXd3ZoDFeZcfmG</span>
+                <button type="button" class="btn btn-sm" onclick="copyText('7Ke37JzmsUz1WSoQSHUVFhbojoEW38jXd3ZoDFeZcfmG', 'Solana USDC address copied')">Copy</button>
+              </div>
+            </div>
+
+            <div class="rail">
+              <div class="rail-head">
+                <h3>Card / Apple Pay / Google Pay (Dodo Payments)</h3>
+                <span>Instant auto-delivery</span>
+              </div>
+              <p>One-click checkout via Dodo Payments (tax inclusive). Presigned ZIP download links are emailed immediately after payment.</p>
+              <div class="actions-row">
+                <a class="btn btn-primary" id="dodo-pay-btn" href="https://checkout.dodopayments.com/buy/pdt_0NupfBWkPpNubEPUO1odZ?singlePage=true" target="_blank" rel="noopener">Pay $59 via Dodo</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="qr-panel">
+            <div class="qr-item">
+              <div class="qr-frame">
+                <img src="/upi-qr.png" alt="Merchant UPI QR code for Q020175937@ybl (Sri Rama Rice)" width="196" height="196" loading="lazy" />
+              </div>
+              <p class="qr-caption"><strong>Merchant UPI</strong><br/>Payee: <strong>Sri Rama Rice</strong><br/><code>Q020175937@ybl</code></p>
+            </div>
+            <div class="qr-item">
+              <div class="qr-frame">
+                <img src="/evm-usdc-qr.png" alt="QR code for EVM USDC address 0x1FbeE5Eaa3e8723A4A6982ad7b734b7F49c40ab3" width="196" height="196" loading="lazy" />
+              </div>
+              <p class="qr-caption"><strong>EVM USDC</strong><br/>Base · Arb · OP · ETH · Poly · BSC<br/><code>0x1Fbe…0ab3</code></p>
+            </div>
+            <div class="qr-item">
+              <div class="qr-frame">
+                <img src="/sol-usdc-qr.png" alt="QR code for Solana USDC address 7Ke37JzmsUz1WSoQSHUVFhbojoEW38jXd3ZoDFeZcfmG" width="196" height="196" loading="lazy" />
+              </div>
+              <p class="qr-caption"><strong>Solana USDC</strong><br/>Solana Mainnet (SPL)<br/><code>7Ke37J…cfmG</code></p>
+            </div>
+            <p class="qr-note">
+              Every bundle includes a clean license (<code>LICENSE-COMMERCIAL.txt</code>; SolTerm is MIT). No resale or redistribution.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-head" id="faq">
+        <h2>Frequently asked questions</h2>
+        <span>Hypernova Rust Kit</span>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Does Hypernova Rust Execution Kit guarantee trading profits?</summary>
+          <p>No. The archive deliberately ships with our December 2026 adversarial backtest report documenting why the legacy whale-wall strategy lost (-0.57R/trade across 19 days of 1m Hyperliquid L2 snapshots). You are buying clean Rust execution infrastructure, risk-guard architecture, dashboard code, and the audit.py backtester.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What tests were verified before packaging?</summary>
+          <p>All 26/26 cargo test unit tests pass from a clean extracted archive, and dashboard/server.js passes syntax verification. Zero secrets or private keys are present.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How is the ZIP delivered after purchase?</summary>
+          <p>Paying by card, Apple Pay, or Google Pay via Dodo Payments emails an instant presigned ZIP download link. For direct UPI or USDC (Base/Arbitrum/Optimism/Ethereum/Polygon/BSC/Solana), email your transaction hash to hrushikeshjetti13@gmail.com for manual delivery.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I upgrade to the All-Access Bundle?</summary>
+          <p>Yes — the $99 All-Access Bundle includes Hypernova plus Lighter, SolSight, SolTerm, and Catalyst-X (saving $87 vs buying individually).</p>
+        </details>
+      </div>
+
+      <div class="section-head">
+        <h2>More source kits</h2>
+        <a href="/" style="font-family:var(--mono);font-size:0.78rem;">View full catalog →</a>
+      </div>
+      <ul class="related-list">
+          <li><a href="/lighter-zero-fee-bot-kit/"><strong>Lighter Zero-Fee Bot Kit</strong></a><span>Python · lighter-sdk · WebSockets · $39</span></li>
+          <li><a href="/solsight-rwa-mobile-kit/"><strong>SolSight RWA Mobile Kit</strong></a><span>Expo · Solana MWA · Express · TS · $59</span></li>
+          <li><a href="/solterm-rust-solana-tui/"><strong>SolTerm — Rust + Solana Terminal (TUI & CLI)</strong></a><span>Rust · Crossterm · Ed25519 · JSON-RPC · $29</span></li>
+          <li><a href="/all-access-bundle/"><strong>All-Access Bundle (5 Kits) + Catalyst-X Bonus</strong></a><span>Rust · Python · Expo · TS · 5 ZIPs · $99</span></li>
+      </ul>
+    </main>
+
+    <footer>
+      <span>© 2026 Hrushikesh Jetti · Hyderabad, India</span>
+      <span>
+        <a href="https://onlybugs05.xyz/">onlybugs05.xyz</a>
+        &nbsp;·&nbsp;
+        <a href="mailto:hrushikeshjetti13@gmail.com">hrushikeshjetti13@gmail.com</a>
+        &nbsp;·&nbsp;
+        <a href="https://github.com/onlybugs05" target="_blank" rel="noopener">GitHub</a>
+        &nbsp;·&nbsp;
+        <a href="https://x.com/OnlyBugs05" target="_blank" rel="noopener">X</a>
+      </span>
+    </footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
+  <script>
+    let toastTimer;
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else { fallbackCopy(text, msg); }
+    }
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast(msg); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+    }
+  </script>
+</body>
+</html>
