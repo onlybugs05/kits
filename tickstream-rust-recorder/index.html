@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>tickstream — Hyperliquid + Binance WebSocket Recorder in Rust | kits.onlybugs05.xyz</title>
+  <meta name="description" content="Single-binary pure-Rust market-data recorder streaming Hyperliquid and Binance USD-M Futures WebSockets into CSV, JSONL, or Snappy Parquet. 9/9 cargo test, MIT." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://kits.onlybugs05.xyz/tickstream-rust-recorder/" />
+  <meta property="og:type" content="product" />
+  <meta property="og:url" content="https://kits.onlybugs05.xyz/tickstream-rust-recorder/" />
+  <meta property="og:title" content="tickstream — Hyperliquid + Binance WebSocket Recorder (Rust)" />
+  <meta property="og:description" content="Normalized 11-column L2 orderbook, trade, price, and funding recorder with gap detection, Parquet compression, Linux binary, and live BTC/ETH/HYPE samples." />
+  <meta property="og:image" content="https://kits.onlybugs05.xyz/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@OnlyBugs05" />
+  <meta name="twitter:image" content="https://kits.onlybugs05.xyz/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "tickstream \u2014 Hyperliquid + Binance Recorder (Rust)", "description": "Single-binary pure-Rust market-data recorder streaming Hyperliquid and Binance USD-M Futures WebSockets simultaneously into one clean 11-column schema (CSV, JSONL, Snappy Parquet).", "url": "https://kits.onlybugs05.xyz/tickstream-rust-recorder/", "image": "https://kits.onlybugs05.xyz/og-image.png", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows", "offers": {"@type": "Offer", "price": "59.00", "priceCurrency": "USD", "priceValidUntil": "2027-12-31", "availability": "https://schema.org/InStock", "url": "https://checkout.dodopayments.com/buy/pdt_0NutnDLcUwgWbKC4cVFVM?singlePage=true", "seller": {"@type": "Person", "name": "Hrushikesh Jetti", "url": "https://onlybugs05.xyz/"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Kits", "item": "https://kits.onlybugs05.xyz/"}, {"@type": "ListItem", "position": 2, "name": "tickstream Recorder", "item": "https://kits.onlybugs05.xyz/tickstream-rust-recorder/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does tickstream require OpenSSL system libraries?", "acceptedAnswer": {"@type": "Answer", "text": "No. It uses pure-Rust TLS (rustls + webpki-roots + ring) and includes a pre-built Linux x86_64 release tarball + SHA-256 checksum."}}, {"@type": "Question", "name": "What output formats are supported?", "acceptedAnswer": {"@type": "Answer", "text": "CSV, JSONL, and Snappy-compressed Apache Parquet \u2014 all sharing one unified 11-column schema with exchange timestamp, local arrival timestamp, seq_id, and gap_flag."}}, {"@type": "Question", "name": "How does gap detection work?", "acceptedAnswer": {"@type": "Answer", "text": "It checks Binance pu == prev_u on depth updates and a == prev_a + 1 on aggTrade updates, and flags the first row received after any reconnect with gap_flag = true."}}]}]}</script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="wordmark" href="/">Hrushikesh Jetti <span>/ software kits</span></a>
+      <nav aria-label="Primary">
+        <a href="/#catalog">Catalog</a>
+        <a href="/all-access-bundle/">Bundle ($99)</a>
+        <a href="https://onlybugs05.xyz/">Writing</a>
+        <a href="https://github.com/onlybugs05" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://x.com/OnlyBugs05" target="_blank" rel="noopener">@OnlyBugs05</a>
+      </nav>
+    </header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">All Kits</a><span>/</span><span>tickstream Recorder</span></nav>
+    <main>
+      <section class="intro">
+        <h1>tickstream — Hyperliquid + Binance Recorder in Rust.</h1>
+        <p>Single-binary pure-Rust market-data recorder that connects to <strong>Hyperliquid</strong> and <strong>Binance USD-M Futures</strong> WebSockets simultaneously, normalizes every event into one 11-column schema, detects sequence gaps, auto-reconnects, rotates files, and writes <strong>CSV, JSONL, or Snappy Parquet</strong>.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;">
+          <a class="btn btn-primary" href="https://checkout.dodopayments.com/buy/pdt_0NutnDLcUwgWbKC4cVFVM?singlePage=true" target="_blank" rel="noopener">Buy standalone — $59</a>
+          <a class="btn" href="https://checkout.dodopayments.com/buy/pdt_0NupfBiZFuhfYXSv36oVe?singlePage=true" target="_blank" rel="noopener">All 6 Kits Bundle — $99 (save $146)</a>
+        </div>
+      </section>
+      <div class="section-head"><h2>Verified Live Recording Sample</h2><span>BTC · ETH · HYPE</span></div>
+      <div class="spec-body" style="padding:20px 0;">
+        <pre style="background:var(--paper-alt);border:1px solid var(--rule);padding:16px;overflow-x:auto;font-family:var(--mono);font-size:0.83rem;line-height:1.5;">File:     samples/sample_output.parquet
+Format:   parquet  |  Size: 22.3 KB  |  Rows: 1,965  |  Gaps: 0
+Window:   2026-12-26 04:44:06 UTC -> 04:44:12 UTC (365.6 rows/s)
+BTC   HL=48922.5000  BN=48912.1000  basis=+2.13 bps  funding(HL=-0.000002, BN=+0.000050)
+ETH   HL=1556.4500   BN=1556.0400   basis=+2.63 bps  funding(HL=-0.000005, BN=+0.000056)
+HYPE  HL=68.6535     BN=68.6500     basis=+0.51 bps  funding(HL=+0.000013, BN=+0.000048)</pre>
+      </div>
+      <div class="section-head"><h2>What's Inside (27 files · 4.65 MB ZIP)</h2><span>9/9 cargo test · MIT license</span></div>
+      <ul style="line-height:1.8;padding-left:20px;margin-top:16px;">
+        <li><code>src/</code> — <code>config.rs</code>, <code>exchanges.rs</code>, <code>inspect.rs</code>, <code>model.rs</code>, <code>parsers.rs</code>, <code>writer.rs</code> (<code>rustls</code> + <code>ring</code>, zero OpenSSL)</li>
+        <li><code>dist/</code> — pre-built <code>tickstream-v0.1.0-linux-x86_64.tar.gz</code> + <code>.sha256</code></li>
+        <li><code>samples/</code> — real live CSV, JSONL, and Snappy Parquet recordings + Python <code>analyze.py</code></li>
+        <li><code>systemd/tickstream.service</code> — 24/7 VPS unit with graceful <code>SIGINT</code> flush &amp; Parquet footer finalization</li>
+      </ul>
+      <p style="margin-top:24px;color:var(--muted);">Direct UPI (<code>Q020175937@ybl</code>, ₹5,000) or USDC on Base/Arbitrum/Ethereum/Solana available on the <a href="/#checkout">main checkout page</a>.</p>
+    </main>
+    <footer><div>© 2026 Hrushikesh Jetti (<a href="https://onlybugs05.xyz/">onlybugs05.xyz</a>)</div></footer>
+  </div>
+</body>
+</html>
