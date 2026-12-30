@@ -2,15 +2,15 @@
 
 > Source-available Rust, Python, and Solana Mobile starter kits built by Hrushikesh Jetti (@onlybugs05), Emergent Ventures grantee (sol-fastlane-rs), Anchor v2 contributor, and credited security reviewer (ShieldPay v1.0.5). All archives are secret-free, tested from clean ZIPs (51/51 unit tests passing + backend TypeScript clean), and ship with honest disclosures (zero fake ROI claims).
 
-## Catalog (Full Retail Pricing · Card, UPI & USDC Parity)
+## Catalog (Full Retail Pricing · Dodo Payments Checkout)
 
-- [All Kits & Checkout](https://kits.onlybugs05.xyz/): Full catalog, terminal proof captures, comparison table, FAQ, and instant ZIP checkout via Dodo Payments (plus India UPI and USDC at full price parity).
-- [All-Access Bundle — 6 Kits + Catalyst-X Bonus ($99 / ₹8,400)](https://kits.onlybugs05.xyz/all-access-bundle/): All 5 paid kits ($245 standalone total) plus Catalyst-X Crypto News NLP Alert Kit (`5/5 unittest` passing) free.
-- [tickstream — Hyperliquid + Binance Recorder ($59 / ₹5,000, MIT)](https://kits.onlybugs05.xyz/tickstream-rust-recorder/): Single-binary pure-Rust WebSocket market-data recorder writing CSV, JSONL, and Snappy Parquet with gap detection, rotation, inspect CLI, Linux binary, and live BTC/ETH/HYPE samples (`9/9 cargo test` passing, 27 files).
-- [Hypernova Rust Execution Kit ($59 / ₹5,000)](https://kits.onlybugs05.xyz/hypernova-rust-execution-kit/): Async Rust/Tokio perpetuals execution engine with WebSocket account streaming, fee-aware dual-floor risk sizing, Node.js monitoring dashboard, and punitive adversarial backtest harness (`26/26 cargo test` passing, 43 files).
-- [SolSight RWA Mobile Kit ($59 / ₹5,000)](https://kits.onlybugs05.xyz/solsight-rwa-mobile-kit/): Expo React Native Solana Mobile Wallet Adapter (MWA) Android app + TypeScript Express proxy for CoinGecko RWA, Jupiter swaps, and Seeker Genesis Token SIWS auth (`tsc --noEmit` ok, 387 files).
-- [Lighter Zero-Fee Bot Kit ($39 / ₹3,300)](https://kits.onlybugs05.xyz/lighter-zero-fee-bot-kit/): Python dual-engine starter built on the official `lighter-sdk` streaming Hyperliquid and Lighter L2 orderbooks with dry-run mode on by default (`5/5 pytest` passing, 14 files).
-- [SolTerm — Rust + Solana Terminal TUI & CLI ($29 / ₹2,500, MIT)](https://kits.onlybugs05.xyz/solterm-rust-solana-tui/): Pure-Rust keyboard-first Solana developer terminal and `--json` CLI needing zero `solana-cli` installed. Includes offline Ed25519 curve check & PDA deriver (`6/6 cargo test` passing, 13 files).
+- [All Kits & Checkout](https://kits.onlybugs05.xyz/): Full catalog, terminal proof captures, comparison table, FAQ, and instant ZIP checkout via Dodo Payments.
+- [All-Access Bundle — 6 Kits + Catalyst-X Bonus ($99)](https://kits.onlybugs05.xyz/all-access-bundle/): All 5 paid kits ($245 standalone total) plus Catalyst-X Crypto News NLP Alert Kit (`5/5 unittest` passing) free.
+- [tickstream — Hyperliquid + Binance Recorder ($59 MIT)](https://kits.onlybugs05.xyz/tickstream-rust-recorder/): Single-binary pure-Rust WebSocket market-data recorder writing CSV, JSONL, and Snappy Parquet with gap detection, rotation, inspect CLI, Linux binary, and live BTC/ETH/HYPE samples (`9/9 cargo test` passing, 27 files).
+- [Hypernova Rust Execution Kit ($59)](https://kits.onlybugs05.xyz/hypernova-rust-execution-kit/): Async Rust/Tokio perpetuals execution engine with WebSocket account streaming, fee-aware dual-floor risk sizing, Node.js monitoring dashboard, and punitive adversarial backtest harness (`26/26 cargo test` passing, 43 files).
+- [SolSight RWA Mobile Kit ($59)](https://kits.onlybugs05.xyz/solsight-rwa-mobile-kit/): Expo React Native Solana Mobile Wallet Adapter (MWA) Android app + TypeScript Express proxy for CoinGecko RWA, Jupiter swaps, and Seeker Genesis Token SIWS auth (`tsc --noEmit` ok, 387 files).
+- [Lighter Zero-Fee Bot Kit ($39)](https://kits.onlybugs05.xyz/lighter-zero-fee-bot-kit/): Python dual-engine starter built on the official `lighter-sdk` streaming Hyperliquid and Lighter L2 orderbooks with dry-run mode on by default (`5/5 pytest` passing, 14 files).
+- [SolTerm — Rust + Solana Terminal TUI & CLI ($29 MIT)](https://kits.onlybugs05.xyz/solterm-rust-solana-tui/): Pure-Rust keyboard-first Solana developer terminal and `--json` CLI needing zero `solana-cli` installed. Includes offline Ed25519 curve check & PDA deriver (`6/6 cargo test` passing, 13 files).
 
 ## Free Proof & Technical Writing
 
