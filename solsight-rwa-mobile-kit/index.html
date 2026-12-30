@@ -112,7 +112,48 @@
         </div>
       </section>
 
-      <section class="checkout" id="checkout" aria-labelledby="checkout-heading">
+            <div class="section-head">
+        <h2>Project layout &amp; quickstart</h2>
+        <span>verified from clean archive</span>
+      </div>
+      <div class="prose-grid">
+        <div class="prose-card" style="overflow-x:auto;">
+          <h3>Archive directory tree</h3>
+          <pre style="margin:0;font-family:var(--mono);font-size:0.78rem;line-height:1.5;color:var(--ink);white-space:pre;">solsight-rwa-mobile-kit/
+├── mobile/              # Expo React Native Android app
+│   ├── src/             # MWA connect, SIWS auth, QR lens, shake deck
+│   └── android/         # home-screen widget configuration
+├── backend/             # TypeScript Express API proxy (keys server-side)
+│   ├── src/             # CoinGecko RWA, Jupiter swaps, SGT verification
+│   └── tsconfig.json    # tsc --noEmit verified clean
+├── looks.html           # standalone browser UI preview (zero build)
+└── LICENSE-COMMERCIAL.txt</pre>
+        </div>
+        <div class="prose-card" style="overflow-x:auto;">
+          <h3>Verify &amp; run locally</h3>
+          <pre style="margin:0;font-family:var(--mono);font-size:0.78rem;line-height:1.5;color:var(--ink);white-space:pre;">unzip solsight-rwa-mobile-kit-v1.0.zip &amp;&amp; cd solsight-rwa-mobile-kit
+open looks.html                # instant browser preview of UI screens
+cd backend &amp;&amp; npm install &amp;&amp; npx tsc --noEmit
+# mobile/: run with Expo dev build for native Android MWA intents</pre>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>Who should buy vs. skip</h2>
+        <span>honest fit check</span>
+      </div>
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead><tr><th>Good fit</th><th>Skip if</th></tr></thead>
+          <tbody>
+            <tr><td>Solana Mobile / Seeker builders shipping Android APKs</td><td>Projects that only need a desktop web dApp</td></tr>
+            <tr><td>Teams needing server-side SGT + SIWS anti-Sybil auth</td><td>Testing native MWA inside Expo Go (requires dev build)</td></tr>
+            <tr><td>Devs keeping CoinGecko &amp; RPC keys off client bundles</td><td>Apps shipping without a lightweight backend proxy</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<section class="checkout" id="checkout" aria-labelledby="checkout-heading">
         <div class="checkout-grid">
           <div>
             <h2 id="checkout-heading">Direct checkout</h2>
@@ -170,30 +211,7 @@
               </div>
             </div>
           </div>
-
-          <div class="qr-panel">
-            <div class="qr-item">
-              <div class="qr-frame">
-                <img src="/upi-qr.png" alt="Merchant UPI QR code for Q020175937@ybl (Sri Rama Rice)" width="196" height="196" loading="lazy" />
-              </div>
-              <p class="qr-caption"><strong>Merchant UPI</strong><br/>Payee: <strong>Sri Rama Rice</strong><br/><code>Q020175937@ybl</code></p>
-            </div>
-            <div class="qr-item">
-              <div class="qr-frame">
-                <img src="/evm-usdc-qr.png" alt="QR code for EVM USDC address 0x1FbeE5Eaa3e8723A4A6982ad7b734b7F49c40ab3" width="196" height="196" loading="lazy" />
-              </div>
-              <p class="qr-caption"><strong>EVM USDC</strong><br/>Base · Arb · OP · ETH · Poly · BSC<br/><code>0x1Fbe…0ab3</code></p>
-            </div>
-            <div class="qr-item">
-              <div class="qr-frame">
-                <img src="/sol-usdc-qr.png" alt="QR code for Solana USDC address 7Ke37JzmsUz1WSoQSHUVFhbojoEW38jXd3ZoDFeZcfmG" width="196" height="196" loading="lazy" />
-              </div>
-              <p class="qr-caption"><strong>Solana USDC</strong><br/>Solana Mainnet (SPL)<br/><code>7Ke37J…cfmG</code></p>
-            </div>
-            <p class="qr-note">
-              Every bundle includes a clean license (<code>LICENSE-COMMERCIAL.txt</code>; SolTerm is MIT). No resale or redistribution.
-            </p>
-          </div>
+          <p class="qr-note">Need scannable QR codes for Merchant UPI, EVM USDC, or Solana USDC? <a href="/#checkout"><strong>Open QR codes on the main checkout page →</strong></a></p>
         </div>
       </section>
 

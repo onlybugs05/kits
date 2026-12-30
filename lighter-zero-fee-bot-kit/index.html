@@ -113,7 +113,50 @@
         </div>
       </section>
 
-      <section class="checkout" id="checkout" aria-labelledby="checkout-heading">
+            <div class="section-head">
+        <h2>Project layout &amp; quickstart</h2>
+        <span>verified from clean archive</span>
+      </div>
+      <div class="prose-grid">
+        <div class="prose-card" style="overflow-x:auto;">
+          <h3>Archive directory tree</h3>
+          <pre style="margin:0;font-family:var(--mono);font-size:0.78rem;line-height:1.5;color:var(--ink);white-space:pre;">lighter-zero-fee-bot-kit/
+├── bot.py               # entrypoint (DRY_RUN=true by default)
+├── engine.py            # dual-engine quote/signal coordinator
+├── feeds.py             # concurrent Hyperliquid + Lighter WS feeds
+├── lighter_client.py    # thin wrapper around official lighter-sdk
+├── risk.py              # 3-stage profit ratchet &amp; 4-tier governor
+├── tests/               # 5/5 passing pytest unit tests
+├── requirements.txt
+├── lighter_bot.service  # systemd deployment unit
+└── .env.example</pre>
+        </div>
+        <div class="prose-card" style="overflow-x:auto;">
+          <h3>Verify &amp; run locally</h3>
+          <pre style="margin:0;font-family:var(--mono);font-size:0.78rem;line-height:1.5;color:var(--ink);white-space:pre;">unzip lighter-zero-fee-bot-kit-v1.0.zip &amp;&amp; cd lighter-zero-fee-bot-kit
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r requirements.txt
+pytest                         # runs 5/5 unit tests
+cp .env.example .env &amp;&amp; python3 bot.py   # safe dry-run mode</pre>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>Who should buy vs. skip</h2>
+        <span>honest fit check</span>
+      </div>
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead><tr><th>Good fit</th><th>Skip if</th></tr></thead>
+          <tbody>
+            <tr><td>Python devs prototyping on zero-fee Lighter accounts</td><td>Expecting zero spread or zero adverse selection</td></tr>
+            <tr><td>Builders comparing Hyperliquid vs Lighter L2 feeds</td><td>HFT colocation / microsecond Rust execution</td></tr>
+            <tr><td>Anyone wanting dry-run-first systemd templates</td><td>Running unverified strategies on funded keys</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<section class="checkout" id="checkout" aria-labelledby="checkout-heading">
         <div class="checkout-grid">
           <div>
             <h2 id="checkout-heading">Direct checkout</h2>
@@ -171,30 +214,7 @@
               </div>
             </div>
           </div>
-
-          <div class="qr-panel">
-            <div class="qr-item">
-              <div class="qr-frame">
-                <img src="/upi-qr.png" alt="Merchant UPI QR code for Q020175937@ybl (Sri Rama Rice)" width="196" height="196" loading="lazy" />
-              </div>
-              <p class="qr-caption"><strong>Merchant UPI</strong><br/>Payee: <strong>Sri Rama Rice</strong><br/><code>Q020175937@ybl</code></p>
-            </div>
-            <div class="qr-item">
-              <div class="qr-frame">
-                <img src="/evm-usdc-qr.png" alt="QR code for EVM USDC address 0x1FbeE5Eaa3e8723A4A6982ad7b734b7F49c40ab3" width="196" height="196" loading="lazy" />
-              </div>
-              <p class="qr-caption"><strong>EVM USDC</strong><br/>Base · Arb · OP · ETH · Poly · BSC<br/><code>0x1Fbe…0ab3</code></p>
-            </div>
-            <div class="qr-item">
-              <div class="qr-frame">
-                <img src="/sol-usdc-qr.png" alt="QR code for Solana USDC address 7Ke37JzmsUz1WSoQSHUVFhbojoEW38jXd3ZoDFeZcfmG" width="196" height="196" loading="lazy" />
-              </div>
-              <p class="qr-caption"><strong>Solana USDC</strong><br/>Solana Mainnet (SPL)<br/><code>7Ke37J…cfmG</code></p>
-            </div>
-            <p class="qr-note">
-              Every bundle includes a clean license (<code>LICENSE-COMMERCIAL.txt</code>; SolTerm is MIT). No resale or redistribution.
-            </p>
-          </div>
+          <p class="qr-note">Need scannable QR codes for Merchant UPI, EVM USDC, or Solana USDC? <a href="/#checkout"><strong>Open QR codes on the main checkout page →</strong></a></p>
         </div>
       </section>
 

@@ -61,7 +61,53 @@ HYPE  HL=68.6535     BN=68.6500     basis=+0.51 bps  funding(HL=+0.000013, BN=+0
         <li><code>samples/</code> — real live CSV, JSONL, and Snappy Parquet recordings + Python <code>analyze.py</code></li>
         <li><code>systemd/tickstream.service</code> — 24/7 VPS unit with graceful <code>SIGINT</code> flush &amp; Parquet footer finalization</li>
       </ul>
-      <section class="checkout" id="checkout" aria-labelledby="checkout-heading">
+            <div class="section-head">
+        <h2>Project layout &amp; quickstart</h2>
+        <span>verified from clean archive</span>
+      </div>
+      <div class="prose-grid">
+        <div class="prose-card" style="overflow-x:auto;">
+          <h3>Archive directory tree</h3>
+          <pre style="margin:0;font-family:var(--mono);font-size:0.78rem;line-height:1.5;color:var(--ink);white-space:pre;">tickstream-rust-recorder/
+├── Cargo.toml           # pure-Rust TLS (rustls + ring, zero OpenSSL)
+├── config.toml          # symbols, venue toggles, rotation settings
+├── src/
+│   ├── config.rs        # TOML + CLI config loader
+│   ├── exchanges.rs     # Hyperliquid + Binance USD-M WS clients
+│   ├── parsers.rs       # gap detection (pu==prev_u, a==prev_a+1)
+│   ├── model.rs         # unified 11-column event schema
+│   ├── writer.rs        # CSV, JSONL &amp; Snappy Parquet writer + flush
+│   └── inspect.rs       # quick summary &amp; gap verifier
+├── dist/                # pre-built linux-x86_64 tarball + .sha256
+├── samples/             # live BTC/ETH/HYPE recordings + analyze.py
+├── systemd/tickstream.service
+└── tests/               # 9/9 cargo test passing (MIT)</pre>
+        </div>
+        <div class="prose-card" style="overflow-x:auto;">
+          <h3>Verify &amp; run locally</h3>
+          <pre style="margin:0;font-family:var(--mono);font-size:0.78rem;line-height:1.5;color:var(--ink);white-space:pre;">unzip tickstream-rust-recorder-v1.0.zip &amp;&amp; cd tickstream-rust-recorder
+cargo test                     # runs 9/9 unit tests
+./target/release/tickstream --inspect samples/sample_output.parquet
+# Or use pre-built dist/tickstream-v0.1.0-linux-x86_64.tar.gz</pre>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>Who should buy vs. skip</h2>
+        <span>honest fit check</span>
+      </div>
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead><tr><th>Good fit</th><th>Skip if</th></tr></thead>
+          <tbody>
+            <tr><td>Quants capturing Hyperliquid + Binance L2 tick data</td><td>Traders wanting an order-execution strategy bot</td></tr>
+            <tr><td>Researchers needing gap-flagged Snappy Parquet files</td><td>Users who only need 1-minute candle CSV downloads</td></tr>
+            <tr><td>VPS operators deploying zero-OpenSSL Rust binaries</td><td>Closed-source redistribution without MIT attribution</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<section class="checkout" id="checkout" aria-labelledby="checkout-heading">
         <div class="checkout-grid">
           <div>
             <h2 id="checkout-heading">Direct checkout — tickstream (through Dec 28)</h2>
@@ -82,11 +128,7 @@ HYPE  HL=68.6535     BN=68.6500     basis=+0.51 bps  funding(HL=+0.000013, BN=+0
               <p>Solana (SPL USDC): <code>7Ke37JzmsUz1WSoQSHUVFhbojoEW38jXd3ZoDFeZcfmG</code></p>
             </div>
           </div>
-          <div class="qr-panel">
-            <div class="qr-item"><div class="qr-frame"><img src="/upi-qr.png" alt="Merchant UPI QR Q020175937@ybl" width="196" height="196" loading="lazy" /></div><p class="qr-caption"><strong>Merchant UPI</strong><br/><code>Q020175937@ybl</code></p></div>
-            <div class="qr-item"><div class="qr-frame"><img src="/evm-usdc-qr.png" alt="EVM USDC QR" width="196" height="196" loading="lazy" /></div><p class="qr-caption"><strong>EVM USDC</strong><br/><code>0x1Fbe…0ab3</code></p></div>
-            <div class="qr-item"><div class="qr-frame"><img src="/sol-usdc-qr.png" alt="Solana USDC QR" width="196" height="196" loading="lazy" /></div><p class="qr-caption"><strong>Solana USDC</strong><br/><code>7Ke37J…cfmG</code></p></div>
-          </div>
+          <p class="qr-note">Need scannable QR codes for Merchant UPI, EVM USDC, or Solana USDC? <a href="/#checkout"><strong>Open QR codes on the main checkout page →</strong></a></p>
         </div>
       </section>
     </main>

@@ -113,7 +113,59 @@
         </div>
       </section>
 
-      <section class="checkout" id="checkout" aria-labelledby="checkout-heading">
+            <div class="section-head">
+        <h2>Project layout &amp; quickstart</h2>
+        <span>verified from clean archive</span>
+      </div>
+      <div class="prose-grid">
+        <div class="prose-card" style="overflow-x:auto;">
+          <h3>Archive directory tree</h3>
+          <pre style="margin:0;font-family:var(--mono);font-size:0.78rem;line-height:1.5;color:var(--ink);white-space:pre;">hypernova-rust-bot-kit/
+├── Cargo.toml
+├── src/
+│   ├── main.rs          # async Tokio runtime &amp; CLI mode selector
+│   ├── client.rs        # HTTP/WS venue wrapper
+│   ├── stream.rs        # WebSocket account &amp; L2 orderbook feed
+│   ├── risk.rs          # fee-aware dual-floor &amp; daily-cap guard
+│   ├── strategy.rs      # 1H Donchian &amp; Dual Swing modules
+│   └── notify.rs        # optional Telegram alert hook
+├── dashboard/
+│   ├── server.js        # lightweight local Node.js status server
+│   └── index.html       # real-time position &amp; health UI
+├── research/
+│   ├── audit.py         # punitive stop-first backtest harness
+│   ├── strategy.py      # reproducible baseline rules
+│   └── ADVERSARIAL_BACKTEST_REPORT.md
+├── deploy.sh
+├── hypernova_bot.service
+└── .env.example</pre>
+        </div>
+        <div class="prose-card" style="overflow-x:auto;">
+          <h3>Verify &amp; run locally</h3>
+          <pre style="margin:0;font-family:var(--mono);font-size:0.78rem;line-height:1.5;color:var(--ink);white-space:pre;">unzip hypernova-rust-bot-kit-v1.0.zip &amp;&amp; cd hypernova-rust-bot-kit
+cp .env.example .env           # configure dry-run / RPC values
+cargo test                     # runs 26/26 unit tests
+node --check dashboard/server.js
+python3 research/audit.py --help</pre>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>Who should buy vs. skip</h2>
+        <span>honest fit check</span>
+      </div>
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead><tr><th>Good fit</th><th>Skip if</th></tr></thead>
+          <tbody>
+            <tr><td>Rust devs building perp execution bots</td><td>Expecting a guaranteed profitable trading signal</td></tr>
+            <tr><td>Quants wanting a stop-first adversarial simulator</td><td>Looking for zero-code copy-trading</td></tr>
+            <tr><td>Teams needing dual-floor risk &amp; monitoring UI</td><td>Live deployment without paper testing first</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<section class="checkout" id="checkout" aria-labelledby="checkout-heading">
         <div class="checkout-grid">
           <div>
             <h2 id="checkout-heading">Direct checkout</h2>
@@ -171,30 +223,7 @@
               </div>
             </div>
           </div>
-
-          <div class="qr-panel">
-            <div class="qr-item">
-              <div class="qr-frame">
-                <img src="/upi-qr.png" alt="Merchant UPI QR code for Q020175937@ybl (Sri Rama Rice)" width="196" height="196" loading="lazy" />
-              </div>
-              <p class="qr-caption"><strong>Merchant UPI</strong><br/>Payee: <strong>Sri Rama Rice</strong><br/><code>Q020175937@ybl</code></p>
-            </div>
-            <div class="qr-item">
-              <div class="qr-frame">
-                <img src="/evm-usdc-qr.png" alt="QR code for EVM USDC address 0x1FbeE5Eaa3e8723A4A6982ad7b734b7F49c40ab3" width="196" height="196" loading="lazy" />
-              </div>
-              <p class="qr-caption"><strong>EVM USDC</strong><br/>Base · Arb · OP · ETH · Poly · BSC<br/><code>0x1Fbe…0ab3</code></p>
-            </div>
-            <div class="qr-item">
-              <div class="qr-frame">
-                <img src="/sol-usdc-qr.png" alt="QR code for Solana USDC address 7Ke37JzmsUz1WSoQSHUVFhbojoEW38jXd3ZoDFeZcfmG" width="196" height="196" loading="lazy" />
-              </div>
-              <p class="qr-caption"><strong>Solana USDC</strong><br/>Solana Mainnet (SPL)<br/><code>7Ke37J…cfmG</code></p>
-            </div>
-            <p class="qr-note">
-              Every bundle includes a clean license (<code>LICENSE-COMMERCIAL.txt</code>; SolTerm is MIT). No resale or redistribution.
-            </p>
-          </div>
+          <p class="qr-note">Need scannable QR codes for Merchant UPI, EVM USDC, or Solana USDC? <a href="/#checkout"><strong>Open QR codes on the main checkout page →</strong></a></p>
         </div>
       </section>
 
