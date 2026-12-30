@@ -20,4 +20,5 @@
 - [SolTerm Architecture Write-Up](https://onlybugs05.xyz/posts/solterm-rust-solana-tui-cli/): Pure-Rust Solana TUI & `--json` CLI internals.
 - [MIT Adversarial Backtest Repo](https://github.com/onlybugs05/perp-bot-adversarial-backtest)
 - [Main Site](https://onlybugs05.xyz/)
-- Contact: hrushikeshjetti13@gmail.com | https://x.com/OnlyBugs05
+- Support: support@hrushikeshjetti.dev | General/Legal: contact@hrushikeshjetti.dev | Billing/Refunds: payments@hrushikeshjetti.dev | Finance: finance@hrushikeshjetti.dev
+- Policies: [Terms & License](https://kits.onlybugs05.xyz/terms/) · [Privacy](https://kits.onlybugs05.xyz/privacy/) · [Refunds](https://kits.onlybugs05.xyz/refund-policy/) · [Cookies](https://kits.onlybugs05.xyz/cookies/) · [Disclaimer](https://kits.onlybugs05.xyz/disclaimer/)

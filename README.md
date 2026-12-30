@@ -23,4 +23,9 @@ Source-available **Rust, Python, and Solana Mobile** starter kits with verified 
 - **SolTerm Pure-Rust Solana TUI & CLI Write-Up:** [onlybugs05.xyz/posts/solterm-rust-solana-tui-cli/](https://onlybugs05.xyz/posts/solterm-rust-solana-tui-cli/)
 - **Standalone Wilson CI & Slippage Calculator:** [GitHub Gist](https://gist.github.com/onlybugs05/0acc0e461e50f1c3e3e23fd2d8ceb83d)
 
-> `SolTerm` and `tickstream` are MIT-licensed; other kits include a commercial single-user license (`LICENSE-COMMERCIAL.txt`). Questions? `hrushikeshjetti13@gmail.com` or [`@OnlyBugs05`](https://x.com/OnlyBugs05).
+> `SolTerm` and `tickstream` are MIT-licensed; other kits include a commercial single-user license (`LICENSE-COMMERCIAL.txt`). Questions? `support@hrushikeshjetti.dev` or [`@OnlyBugs05`](https://x.com/OnlyBugs05).
+
+
+## Support & Policies
+- [Contact & Support](https://kits.onlybugs05.xyz/contact/) (`support@hrushikeshjetti.dev` · `contact@hrushikeshjetti.dev` · `payments@hrushikeshjetti.dev` · `finance@hrushikeshjetti.dev`)
+- [Terms & License](https://kits.onlybugs05.xyz/terms/) · [Privacy Policy](https://kits.onlybugs05.xyz/privacy/) · [Refund Policy](https://kits.onlybugs05.xyz/refund-policy/) · [Cookie Policy](https://kits.onlybugs05.xyz/cookies/) · [Disclaimer](https://kits.onlybugs05.xyz/disclaimer/)
